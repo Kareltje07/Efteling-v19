@@ -1,0 +1,1558 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123f2d">
+<meta name="description" content="Mijn persoonlijke Efteling-avonturenboekje met ritten, challenges, foto's, eten en wachttijden.">
+<link rel="manifest" href="manifest.json">
+<title>Mijn Efteling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet">
+<style>
+:root{--green:#123f2d;--green2:#1d694b;--gold:#d8ad52;--cream:#f7f0de;--paper:#fffdf7;--ink:#26382f;--sub:#8a8168}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--cream);color:var(--ink);transition:background .2s,color .2s}
+body.dark{--cream:#132018;--paper:#1c2c22;--ink:#eae3cf;--sub:#93a094}
+body.dark .tab{background:#243528;color:#cfc7ab;border-color:#33482f}
+body.dark .tab.active{background:var(--paper);color:#f0cb72;border-color:#33482f}
+body.dark input,body.dark select{background:#243528;color:var(--ink);border-color:#3a4f37}
+body.dark .row{border-color:#33482f}
+body.dark .reset{background:#243528;border-color:#3a4f37;color:#cfc7ab}
+body.dark h2::after{background:#3a4f37}
+header{background:linear-gradient(145deg,var(--green),#0b2b1e);color:white;padding:18px 16px 14px;position:sticky;top:0;z-index:11;box-shadow:0 3px 12px #0003}
+.logo-row{display:flex;align-items:center;gap:8px}
+.logo{font-family:'Berkshire Swash',cursive;font-size:26px;font-weight:400;letter-spacing:.3px;flex:1}
+.v-badge{font-size:10.5px;font-weight:800;background:var(--gold);color:#3a2c0c;padding:2px 7px;border-radius:20px;letter-spacing:.5px}
+.icon-btn{background:rgba(255,255,255,.15);border:0;color:white;width:34px;height:34px;border-radius:50%;font-size:16px;line-height:1}
+.sub{font-size:12.5px;opacity:.85;margin-top:3px;font-style:italic}
+.total{margin-top:10px;font-size:17px;font-weight:700}.gold{color:#f0cb72}
+.rank-line{margin-top:8px;display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:7px 10px}
+.rank-icon{font-size:22px;line-height:1}
+.rank-info{flex:1;min-width:0}
+.rank-name{font-size:13px;font-weight:800;color:#f0cb72}
+.rank-progress-track{background:rgba(255,255,255,.18);border-radius:20px;height:6px;margin-top:4px;overflow:hidden}
+.rank-progress-fill{background:#f0cb72;height:100%;border-radius:20px;transition:width .3s}
+.rank-next{font-size:10px;opacity:.8;margin-top:3px}
+.rank-ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:6px}
+.rank-ladder-tile{background:var(--paper);border:1px solid #eee5d2;border-radius:14px;padding:10px 6px;text-align:center;opacity:.5}
+.rank-ladder-tile.reached{opacity:1}
+.rank-ladder-tile.current{opacity:1;border-color:var(--gold);box-shadow:0 2px 10px #d8ad5240;background:linear-gradient(160deg,#fffaf0,#f2e4c4)}
+body.dark .rank-ladder-tile.current{background:linear-gradient(160deg,#2a3c2f,#1c2c22)}
+.rank-ladder-icon{font-size:24px}
+.rank-ladder-name{font-size:11px;font-weight:800;margin-top:3px}
+.rank-ladder-min{font-size:9.5px;color:var(--sub);margin-top:1px}
+.weather{margin-top:5px;font-size:13px;opacity:.9}
+.day-forecast{margin-top:6px;font-size:12.5px;color:var(--sub);font-style:italic}
+.scallop{height:9px;margin-top:12px;background:
+ radial-gradient(circle at 8px 0,transparent 8px,var(--gold) 8.5px) 0 0/16px 9px repeat-x;
+ opacity:.9}
+.tabs{display:flex;gap:6px;padding:10px 14px 0;background:var(--cream);position:sticky;top:96px;z-index:10}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:8px 4px 9px;min-height:55px;border-radius:12px 12px 0 0;font-size:12.5px;font-weight:700;line-height:1.05;background:#e7ddc3;color:#6b5f42;border:1px solid #d8cba7;border-bottom:none}
+.tab-icon{font-size:19px;line-height:1}
+.tab.active{background:var(--paper);color:var(--green);border-color:#eee5d2}
+body.dark .tab.active{color:#f0cb72}
+.controls{padding:10px 14px 12px;background:var(--paper);position:sticky;top:135px;z-index:9;border-bottom:2px solid var(--gold)}
+input,select{width:100%;padding:12px 13px;border:1px solid #cfc8b6;border-radius:12px;font-size:16px;background:white;color:var(--ink)}
+.tools{display:grid;grid-template-columns:1.1fr .9fr;gap:8px;margin-top:8px}
+button{font:inherit}.reset{margin-top:8px;border:1px solid #c7c0ae;background:#eee9dd;border-radius:10px;padding:8px 11px;color:#5a554b;width:100%}
+.share{margin-top:8px;border:1px solid var(--green2);background:var(--green2);border-radius:10px;padding:8px 11px;color:white;width:100%;font-weight:700}
+main{padding:0 14px 26px}
+h2{font-size:13.5px;margin:18px 2px 8px;color:var(--green2);text-transform:uppercase;letter-spacing:.6px;display:flex;align-items:center;gap:8px}
+h2::after{content:'';flex:1;height:1px;background:#d8cba7}
+h2 .subtotal{font-weight:800;color:var(--gold);text-transform:none;letter-spacing:0;font-size:12.5px}
+.row{display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-radius:15px;padding:10px 9px 10px 12px;margin:7px 0;box-shadow:0 2px 7px #47351a18;border:1px solid #eee5d2}
+.row.theme-attraction{position:relative;overflow:hidden;border-left:5px solid var(--theme,#b89a55);background:linear-gradient(100deg,var(--paper),var(--theme-bg,#f8f2e3))}.row.theme-attraction::after{content:attr(data-theme);position:absolute;right:8px;top:5px;font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--theme,#8a6b2c);opacity:.75;pointer-events:none}.row.theme-danse,.photo-gallery-card.theme-danse{--theme:#5d3d76;--theme-bg:#eee6f4}.row.theme-droom,.photo-gallery-card.theme-droom{--theme:#3d91a8;--theme-bg:#e6f6f7}.row.theme-baron,.photo-gallery-card.theme-baron{--theme:#9b6a22;--theme-bg:#f5ead6}.row.theme-fata,.photo-gallery-card.theme-fata{--theme:#9b6d2c;--theme-bg:#f5ead8}.row.theme-symbolica,.photo-gallery-card.theme-symbolica{--theme:#7054a3;--theme-bg:#eee9f8}.row.theme-carnaval,.photo-gallery-card.theme-carnaval{--theme:#d25b35;--theme-bg:#fff0df}.row.theme-python,.photo-gallery-card.theme-python{--theme:#3c7b4c;--theme-bg:#e8f3e8}.row.theme-vhollander,.photo-gallery-card.theme-vhollander{--theme:#315d70;--theme-bg:#e5eff2}.row.theme-joris,.photo-gallery-card.theme-joris{--theme:#a44d29;--theme-bg:#f8e9dc}.row.theme-vogel,.photo-gallery-card.theme-vogel{--theme:#315b87;--theme-bg:#e7eff8}.row.theme-moritz,.photo-gallery-card.theme-moritz{--theme:#7a5538;--theme-bg:#f2e9df}.row.theme-pirana,.photo-gallery-card.theme-pirana{--theme:#287d76;--theme-bg:#e4f3f0}.row.theme-villavolta,.photo-gallery-card.theme-villavolta{--theme:#704a37;--theme-bg:#f2e8e1}.row.theme-laaf,.photo-gallery-card.theme-laaf{--theme:#5f8b49;--theme-bg:#e9f2e3}.row.theme-stoom,.photo-gallery-card.theme-stoom{--theme:#6b6258;--theme-bg:#ece9e3}.row.theme-tuffer,.photo-gallery-card.theme-tuffer{--theme:#8d5f3d;--theme-bg:#f4e9df}.row.theme-pieck,.photo-gallery-card.theme-pieck{--theme:#7c5540;--theme-bg:#f1e7dd}.row.theme-sprookjes,.photo-gallery-card.theme-sprookjes{--theme:#5f8b55;--theme-bg:#e9f2e3}.row.theme-gijs,.photo-gallery-card.theme-gijs{--theme:#c48727;--theme-bg:#fbf0d7}.row.theme-generic,.photo-gallery-card.theme-generic{--theme:#7a806d;--theme-bg:#eef0e9}
+body.dark .row.theme-attraction{background:linear-gradient(100deg,var(--paper),#25352b)}
+body.dark .row.theme-attraction::after{color:#d8ad52}
+.photo-gallery-card.photo-theme{border:5px solid var(--theme,#d8ad52);background:linear-gradient(165deg,var(--theme-bg,#f8f2e3),var(--paper))}
+.photo-gallery-card.photo-theme:after{content:'✦';position:absolute;left:7px;top:6px;color:var(--theme,#d8ad52);font-size:14px;pointer-events:none;text-shadow:0 1px 2px #fff8}
+.photo-gallery-theme-label{padding:0 9px 8px;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--theme,#8a6b2c)}
+body.dark .photo-gallery-card.photo-theme{background:linear-gradient(165deg,#25352b,var(--paper))}
+body.dark .photo-gallery-theme-label{color:#d8ad52}
+.star{background:none;border:0;font-size:19px;padding:2px 6px 2px 0;color:#c7bb95}
+.star.on{color:var(--gold)}
+.name-wrap{flex:1;padding-right:8px;min-width:0}
+.name{font-size:15.5px;font-weight:650}
+.wait{display:inline-block;margin-top:3px;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:20px}
+.wait-green{background:#e2f3e6;color:#1d694b}
+.wait-orange{background:#fbe8cf;color:#a3600f}
+.wait-red{background:#fbdede;color:#a31f1f}
+.wait-closed{background:#e7e2d6;color:#7a7160}
+.counter{display:flex;align-items:center;gap:8px}
+.counter button{width:40px;height:40px;border:0;border-radius:50%;font-size:25px;background:#e7eee9;color:var(--green);font-weight:700}
+body.dark .counter button{background:#2f4536;color:#cfe8d6}
+.count{min-width:26px;text-align:center;font-size:18px;font-weight:800}
+.rowtotal{min-width:34px;text-align:center;font-size:18px;font-weight:800;color:var(--green2)}
+.empty{padding:30px;text-align:center;color:#777}
+.food-card{background:var(--paper);border-radius:15px;padding:12px 14px;margin:7px 0;box-shadow:0 2px 7px #47351a18;border:1px solid #eee5d2}
+.food-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.food-name{font-size:15.5px;font-weight:700}
+.food-tag{font-size:11px;font-weight:700;color:var(--green2);text-transform:uppercase;letter-spacing:.4px;margin-top:1px}
+body.dark .food-tag{color:#a9e0bb}
+.food-desc{font-size:13px;margin-top:5px;color:var(--sub)}
+.food-price{display:inline-block;margin-top:7px;font-size:12.5px;font-weight:800;color:var(--green2);background:#e2f3e6;padding:2px 9px;border-radius:20px;white-space:nowrap}
+body.dark .food-price{background:#2f4536;color:#a9e0bb}
+.food-card details{margin-top:9px}
+.food-card summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--green2);list-style:none;display:flex;align-items:center;gap:5px}
+body.dark .food-card summary{color:#a9e0bb}
+.food-card summary::before{content:'▸';font-size:11px;transition:transform .15s}
+.food-card details[open] summary::before{transform:rotate(90deg)}
+.food-card summary::-webkit-details-marker{display:none}
+
+.food-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.food-chip{font-size:11px;font-weight:700;background:#f0ead8;color:var(--ink);padding:3px 7px;border-radius:12px}
+body.dark .food-chip{background:#2a3c2f;color:#ddd5c0}
+.food-review{margin-top:9px;padding:9px 10px;background:#faf5e8;border-left:3px solid var(--gold);border-radius:8px;font-size:12.5px;line-height:1.4}
+body.dark .food-review{background:#223127}
+.food-recommend{font-weight:800;color:var(--green2);margin-bottom:3px}
+body.dark .food-recommend{color:#a9e0bb}
+.food-section{margin-top:9px}
+.food-section-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--sub);margin-bottom:4px}
+.menu-list{margin:8px 0 0;padding:9px 11px;background:var(--cream);border-radius:10px;font-size:13px}
+.menu-table{font-size:12px;overflow-x:auto}.menu-head,.menu-row{display:grid;grid-template-columns:86px minmax(150px,1fr) 74px minmax(90px,.7fr);gap:7px;align-items:start}.menu-head{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.35px;color:var(--sub);padding:2px 0 6px;border-bottom:1px solid #d8cba7}.menu-row{padding:7px 0;border-bottom:1px dashed #d8cba7}.menu-row:last-child{border-bottom:0}.menu-cat,.menu-diet{color:var(--sub);font-size:10.5px}.menu-row small{display:block;color:var(--sub);font-size:10.5px;line-height:1.3;margin-top:2px}.menu-price{font-weight:800;color:var(--green2);white-space:nowrap}.menu-disclaimer{margin-top:8px;padding:7px 8px;border-radius:8px;background:var(--cream);font-size:10.5px;color:var(--sub)}body.dark .menu-head,body.dark .menu-row{border-color:#3a4f37}
+
+.menu-item{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #d8cba7}
+.menu-item:last-child{border-bottom:0}
+body.dark .menu-item{border-bottom-color:#3a4f37}
+.menu-item span:last-child{font-weight:700;color:var(--green2);white-space:nowrap;padding-left:10px}
+body.dark .menu-item span:last-child{color:#a9e0bb}
+.food-note{padding:8px 2px 2px;font-size:11.5px;color:var(--sub);font-style:italic}
+.challenge-card{background:var(--paper);border-radius:15px;padding:12px 14px;margin:7px 0;box-shadow:0 2px 7px #47351a18;border:1px solid #eee5d2}
+.challenge-card.done{border-color:var(--gold);box-shadow:0 2px 10px #d8ad5240}
+.challenge-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.challenge-title{font-size:15px;font-weight:700}
+.challenge-badge{font-size:21px;line-height:1}
+.challenge-desc{font-size:12.5px;color:var(--sub);margin-top:3px};
+.challenge-details{margin-top:8px;font-size:12px}
+.challenge-details summary{cursor:pointer;font-weight:700;padding:4px 0}
+.challenge-attraction-list{margin-top:5px}
+.challenge-attraction-row{display:flex;justify-content:space-between;gap:10px;padding:5px 7px;border-bottom:1px solid #eee5d2}
+.challenge-count{font-weight:800;min-width:30px;text-align:right}
+.dark .challenge-attraction-row{border-color:#3a342b}
+.ridelog-list{margin-top:8px}
+.ridelog-row{display:flex;justify-content:space-between;gap:10px;padding:6px 8px;font-size:12px;border-bottom:1px dashed #d8cba7}
+.ridelog-row:last-child{border-bottom:0}
+body.dark .ridelog-row{border-bottom-color:#3a4f37}
+.trivia-summary{margin:8px 0;padding:12px;border-radius:12px;background:var(--cream);color:var(--sub)}
+.trivia-summary strong{color:var(--green2);font-size:18px}
+.trivia-card{background:var(--paper);border-radius:15px;padding:12px 14px;margin:7px 0;box-shadow:0 2px 7px #47351a18;border:1px solid #eee5d2}
+.trivia-q{font-size:14.5px;font-weight:700;margin-bottom:9px}
+.trivia-opts{display:grid;gap:7px}
+.trivia-opt{text-align:left;border:1px solid #cfc8b6;background:var(--cream);border-radius:10px;padding:9px 11px;font-size:13.5px;color:var(--ink)}
+.trivia-opt.correct{border-color:#1d694b;background:#e2f3e6;color:#1d694b;font-weight:700}
+.trivia-opt.wrong{border-color:#a31f1f;background:#fbdede;color:#a31f1f}
+.trivia-opt:disabled{opacity:.85}
+.trivia-fact{margin-top:9px;padding:9px 10px;background:#faf5e8;border-left:3px solid var(--gold);border-radius:8px;font-size:12.5px;line-height:1.4}
+body.dark .trivia-fact{background:#223127}
+.trivia-done-tag{font-size:11px;font-weight:800;color:var(--green2);margin-top:6px}
+.progress-track{background:var(--cream);border-radius:20px;height:9px;margin-top:10px;overflow:hidden}
+body.dark .progress-track{background:#243528}
+.progress-fill{background:linear-gradient(90deg,var(--green2),var(--gold));height:100%;border-radius:20px;transition:width .3s}
+.progress-label{font-size:11.5px;color:var(--sub);margin-top:5px;text-align:right}
+.milestone-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.milestone-chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px;background:var(--cream);color:var(--sub)}
+body.dark .milestone-chip{background:#243528}
+.milestone-chip.on{background:var(--gold);color:#3a2c0c}
+footer{padding:14px 18px 26px;text-align:center;font-size:11.5px;color:var(--sub)}
+footer a{color:#6b8f75}
+
+.info-panel{margin:7px 0 10px 42px;padding:11px 13px;background:var(--cream);border-left:3px solid var(--gold);border-radius:10px;font-size:12.5px;color:var(--sub)}
+body.dark .info-panel{background:#1f2e22}
+.info-title{font-size:14px;font-weight:800;color:var(--text);margin-bottom:5px}
+.info-facts{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.info-chip{font-size:10.5px;padding:3px 7px;border-radius:12px;background:var(--paper);font-weight:700}
+body.dark .info-chip{background:#293b2d}
+.tale-list{margin-top:8px}
+.tale-details{margin:5px 0;border:1px solid #e8dfcd;border-radius:10px;background:var(--paper);overflow:hidden}
+body.dark .tale-details{border-color:#3a4f37;background:#1d2a20}
+.tale-details summary{cursor:pointer;padding:9px 10px;font-weight:700;list-style:none;display:flex;align-items:center;gap:8px}
+.tale-details summary::-webkit-details-marker{display:none}
+.tale-details summary:before{content:'▸';font-size:12px}
+.tale-details[open] summary:before{content:'▾'}
+.tale-body{padding:0 10px 10px}
+.tale-check{margin-left:auto;display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--sub);font-weight:600}
+.tale-check input{width:18px;height:18px;accent-color:var(--green2)}
+.tale-done{opacity:.62}
+.tale-progress{margin:8px 0 3px}
+.click-hint{font-size:10px;color:var(--sub);margin-left:6px}
+.food-source{margin-top:8px;font-size:10.5px}
+.food-source a{color:var(--green2);font-weight:700;text-decoration:none}
+
+.photo-box{margin-top:10px;padding:9px;background:var(--paper);border:1px solid #e8dfcd;border-radius:10px}
+.photo-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.photo-btn{border:1px solid #cfc8b6;background:var(--cream);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--ink);cursor:pointer}
+.photo-preview{margin-top:8px;position:relative;display:inline-block;max-width:100%}
+.photo-preview img{display:block;max-width:100%;max-height:240px;border-radius:9px;object-fit:cover;box-shadow:0 2px 8px #0002}
+.photo-date{font-size:10px;color:var(--sub);margin-top:5px}
+
+.photo-summary,.empty-card{margin:8px 0;padding:12px;border-radius:12px;background:var(--cream);color:var(--sub)}
+.photo-summary strong{color:var(--green2);font-size:18px}
+.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 16px}
+.photo-gallery-card{background:var(--paper);border:3px solid #d8cba7;border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px #0002;position:relative}
+.photo-gallery-card:after{content:"";position:absolute;inset:5px;border:1px solid #ffffff80;border-radius:9px;pointer-events:none}
+.photo-gallery-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.photo-gallery-name{padding:8px 9px;font-size:12px;font-weight:800}
+.photo-gallery-realm{padding:0 9px 8px;font-size:10px;color:var(--sub);font-weight:700}
+.frame-reizenrijk{border-color:#4b8f8a}.frame-marerijk{border-color:#8b6f47}.frame-ruigrijk{border-color:#9a5a32}.frame-anderrijk{border-color:#536b3c}.frame-fantasierijk{border-color:#7862a5}
+.photo-frame-badge{position:absolute;top:8px;right:8px;z-index:2;background:#fffddbcc;border-radius:99px;padding:3px 6px;font-size:10px;font-weight:800;box-shadow:0 1px 4px #0003}
+body.dark .photo-gallery-card{border-color:#53604a}
+
+/* V17 — sprookjesboek/thema */
+.app-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.stat-pill{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:6px 4px;text-align:center;font-size:10px}.stat-pill strong{display:block;font-size:15px;color:#f0cb72}.adventure-card{background:linear-gradient(135deg,#fffaf0,#f2e4c4);border:1px solid #d8ad52;border-radius:16px;padding:12px 14px;margin:10px 0;box-shadow:0 3px 12px #47351a18;position:relative;overflow:hidden}.adventure-card:after{content:'✦  ✧  ✦';position:absolute;right:10px;bottom:4px;color:#d8ad52aa;font-size:24px;letter-spacing:8px}.adventure-title{font-family:'Berkshire Swash',cursive;font-size:20px;color:var(--green);margin-bottom:3px}.adventure-sub{font-size:12px;color:#74694f;font-style:italic}.today-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}.today-stat{background:rgba(255,255,255,.65);border-radius:10px;padding:7px;text-align:center}.today-stat b{display:block;font-size:16px;color:var(--green2)}.today-stat span{font-size:10px;color:var(--sub)}.badge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.badge-tile{background:var(--paper);border:1px solid #eee5d2;border-radius:14px;padding:10px}.badge-tile.locked{opacity:.55;filter:saturate(.4)}.badge-icon{font-size:25px;float:right}.badge-name{font-weight:800;font-size:12.5px}.badge-desc{font-size:10.5px;color:var(--sub);margin-top:3px}.badge-xp{font-size:10px;font-weight:800;color:var(--green2);margin-top:6px}.photo-gallery-card{position:relative;border:5px solid;border-radius:16px;background:var(--paper);overflow:hidden;box-shadow:0 4px 12px #47351a22}.photo-gallery-card.frame-reizenrijk{border-color:#4b8f8a;background:linear-gradient(#e8f5f2,#fffdf7)}.photo-gallery-card.frame-marerijk{border-color:#8b6f47;background:linear-gradient(#f3ead9,#fffdf7)}.photo-gallery-card.frame-ruigrijk{border-color:#9a5a32;background:linear-gradient(#fae8d8,#fffdf7)}.photo-gallery-card.frame-anderrijk{border-color:#536b3c;background:linear-gradient(#e8f0dc,#fffdf7)}.photo-gallery-card.frame-fantasierijk{border-color:#7862a5;background:linear-gradient(#eee8fa,#fffdf7)}.photo-gallery-card:after{content:'✦';position:absolute;left:7px;top:6px;color:#d8ad52;font-size:14px;pointer-events:none}.photo-gallery-card img{padding:3px;border-radius:11px}
+body.dark .adventure-card{background:linear-gradient(135deg,#253a2a,#1c2c22);border-color:#8e7335}.today-stat{background:#ffffff99}body.dark .today-stat{background:#ffffff0d}.badge-tile{border-color:#33482f}
+</style></head>
+<body>
+<header>
+<div class="logo-row"><div class="logo">🎢 Mijn Efteling</div><span class="v-badge">V19</span><button class="icon-btn" id="darkToggle" title="Donkere modus">🌙</button></div>
+<div class="sub">Jouw persoonlijke rittenboekje</div>
+<div class="rank-line" id="rankLine"></div>
+<div class="total" id="total">0 bezoeken</div>
+<div class="weather" id="weatherLine"></div>
+<div class="app-stats" id="appStats"></div>
+<div class="scallop"></div>
+</header>
+<div class="tabs">
+<div class="tab active" id="tabDay"><span class="tab-icon">📅</span><span>Dag</span></div>
+<div class="tab" id="tabOverview"><span class="tab-icon">🏆</span><span>Totaal</span></div>
+<div class="tab" id="tabEten"><span class="tab-icon">🍽️</span><span>Eten</span></div>
+<div class="tab" id="tabChallenges"><span class="tab-icon">🏅</span><span>Challenges</span></div>
+<div class="tab" id="tabPhotos"><span class="tab-icon">📸</span><span>Foto's</span></div>
+<div class="tab" id="tabTrivia"><span class="tab-icon">🧠</span><span>Trivia</span></div>
+</div>
+<div class="controls">
+<select id="day">
+<option value="2026-08-10">Maandag 10 augustus</option>
+<option value="2026-08-11">Dinsdag 11 augustus</option>
+<option value="2026-08-12">Woensdag 12 augustus</option>
+<option value="2026-08-13">Donderdag 13 augustus</option>
+<option value="2026-08-14">Vrijdag 14 augustus</option>
+</select>
+<div class="day-forecast" id="dayForecast"></div>
+<div class="tools" id="tools">
+<input id="search" placeholder="🔎 Zoeken...">
+<select id="sort">
+<option value="alpha">A–Z</option>
+<option value="desc">Aantal: hoog → laag</option>
+<option value="asc">Aantal: laag → hoog</option>
+<option value="waitAsc">Wachttijd: kort → lang</option>
+<option value="waitDesc">Wachttijd: lang → kort</option>
+<option value="favorites" selected>⭐ Favorieten eerst</option>
+</select>
+</div>
+<button class="reset" id="reset">🗑️ Tellingen van deze dag wissen</button>
+<button class="share" id="share">📤 Totaaloverzicht delen</button>
+<button class="reset" id="exportCsv">📥 Ritlog exporteren (CSV)</button>
+</div>
+<main id="list"></main>
+<footer id="footer"></footer>
+<script>
+const items=[
+ {"category":"Anderrijk","name":"Danse Macabre"},
+ {"category":"Ruigrijk","name":"Baron 1898"},
+ {"category":"Ruigrijk","name":"Hooghmoed"},
+ {"category":"Ruigrijk","name":"Joris en de Draak"},
+ {"category":"Fantasierijk","name":"Symbolica"},
+ {"category":"Ruigrijk","name":"De Vliegende Hollander"},
+ {"category":"Anderrijk","name":"Max & Moritz"},
+ {"category":"Marerijk","name":"Sprookjesbos"},
+ {"category":"Marerijk","name":"Droomvlucht"},
+ {"category":"Ruigrijk","name":"Python"},
+ {"category":"Marerijk","name":"Villa Volta"},
+ {"category":"Reizenrijk","name":"Pagode"},
+ {"category":"Anderrijk","name":"Piraña"},
+ {"category":"Reizenrijk","name":"Vogel Rok"},
+ {"category":"Reizenrijk","name":"Sirocco"},
+ {"category":"Reizenrijk","name":"Archipel"},
+ {"category":"Reizenrijk","name":"Carnaval Festival"},
+ {"category":"Anderrijk","name":"Fata Morgana"},
+ {"category":"Anderrijk","name":"Fabula"},
+ {"category":"Marerijk","name":"Stoomtrein"},
+ {"category":"Marerijk","name":"Stoomcarrousel"},
+ {"category":"Ruigrijk","name":"Halve Maen"},
+ {"category":"Ruigrijk","name":"De Oude Tufferbaan"},
+ {"category":"Marerijk","name":"De Monorail"},
+ {"category":"Reizenrijk","name":"Gondoletta"},
+ {"category":"Ruigrijk","name":"Kinderspoor"},
+ {"category":"Reizenrijk","name":"Kleuterhof"},
+ {"category":"Marerijk","name":"Kindervreugd"},
+ {"category":"Ruigrijk","name":"Nest!"},
+ {"category":"Marerijk","name":"Anton Pieckplein"},
+ {"category":"Marerijk","name":"Het Volk van Laaf"},
+ {"category":"Marerijk","name":"Efteling Museum"},
+ {"category":"Marerijk","name":"Diorama"},
+ {"category":"Marerijk","name":"Holle Bolle Gijs"},
+ {"category":"Ruigrijk","name":"Game Gallery"}
+];
+
+const RESTAURANTS={
+ "Reizenrijk":[
+  {name:"Restaurant Kashba",tag:"Broodjes, salades & warme maaltijden",type:"restaurant",desc:"Een van de beste keuzes als je even rustig en wat uitgebreider wilt eten. Midden-Oosterse sfeer bij Fata Morgana.",price:"€€",review:"Sterke keuze voor wie iets anders wil dan friet, pizza of pannenkoeken. Vooral geschikt voor een echte lunchpauze.",recommend:"⭐ Aanrader",best:"Volwaardige lunch · iets anders dan standaard pretparketen",menu:["Warme maaltijden met Oosterse invloeden","Broodjes en salades","Vegetarische opties"],location:"Bij Fata Morgana",reservation:"Geen reservering nodig"},
+  {name:"Toko Pagode",tag:"Aziatisch streetfood",type:"quick",desc:"Lekker alternatief voor de klassieke snackbar. Handig als je snel wilt eten en zin hebt in Aziatische smaken.",price:"€€",review:"Goede prijs-kwaliteit voor een snelle maaltijd. Vooral interessant als niet iedereen in het gezelschap hetzelfde wil.",recommend:"👍 Goede keuze",best:"Snelle lunch · Aziatisch · afwisseling",menu:["Nasi/bami-achtige gerechten","Aziatische snacks","Dranken"],location:"Bij de Pagode",reservation:"Geen reservering nodig"}
+ ],
+ "Marerijk":[
+  {name:"Polles Keuken",tag:"Pannenkoekenrestaurant",type:"restaurant",desc:"De sfeervolste keuze voor een uitgebreide pannenkoekenmaaltijd. De aankleding is onderdeel van de ervaring en de kaart is zowel zoet als hartig.",price:"€€",review:"Voor gezinnen is dit één van de leukste restaurants van het park. De combinatie van thema, keuze en porties maakt het meer dan alleen 'even een pannenkoek eten'.",recommend:"🏆 Topkeuze",best:"Gezinnen · uitgebreide lunch · pannenkoeken",menu:["Zoete pannenkoeken","Hartige pannenkoeken","Specialiteit van Polle","Kinderpannenkoek die kinderen zelf kunnen versieren"],location:"Marerijk",reservation:"Reserveren aanbevolen"},
+  {name:"Het Witte Paard",tag:"Broodjes, salades & maaltijden",type:"quick",desc:"Grote horecalocatie met een brede keuze. Handig wanneer je met meerdere mensen bent en iedereen iets anders wil.",price:"€€",review:"Een veilige allround keuze: weinig verrassend, maar juist daardoor praktisch. Vooral fijn voor een lunch waarbij je niet te lang wilt zoeken.",recommend:"👍 Veilige keuze",best:"Gezinnen · brede keuze · lunch",menu:["Belegde broodjes","Salades","Warme maaltijden","Kindergerechten"],location:"Anton Pieckplein",reservation:"Geen reservering nodig"},
+  {name:"Kleyne Klaroen",tag:"Koffie & lekkernijen",type:"snack",desc:"Kleine stop voor koffie, thee en iets lekkers. Ideaal als je geen volledige maaltijd wilt.",price:"€",review:"Vooral de ligging en het gemak maken dit een fijne tussenstop. Perfect voor koffie met iets zoets.",recommend:"☕ Goede tussenstop",best:"Koffiepauze · taart · even zitten",menu:["Koffie en thee","Gebak","Warme en koude dranken"],location:"Sprookjesbos",reservation:"Niet nodig"},
+  {name:"In den Swarte Kat",tag:"Versnaperingen & hartversterkers",type:"snack",desc:"Een compacte stop voor een kleine hartige of zoete versnapering tijdens je route door het Sprookjesbos.",price:"€",review:"Niet bedoeld als uitgebreide lunch, maar juist handig wanneer je onderweg snel iets wilt.",recommend:"🍪 Handige snackstop",best:"Tussendoortje · snel iets kleins",menu:["Versnaperingen","Dranken","Zoete lekkernijen"],location:"Sprookjesbos",reservation:"Niet nodig"},
+  {name:"'t Poffertje",tag:"Poffertjes & dranken",type:"snack",desc:"Klassieke Efteling-snack: poffertjes. Vooral leuk voor kinderen en als zoete pauze.",price:"€",review:"Simpel maar doeltreffend. Niet de plek voor een volledige lunch, wel een leuke traktatie.",recommend:"🥞 Leuk met kinderen",best:"Poffertjes · zoete pauze",menu:["Poffertjes","Dranken"],location:"Marerijk",reservation:"Niet nodig"},
+  {name:"'t Koetshuys",tag:"Gepofte mais & lekkers",type:"snack",desc:"Een typische Efteling-snackstop. Vooral interessant voor popcorn, suikerspin en andere zoete traktaties.",price:"€",review:"Meer snack dan maaltijd. Leuk om mee te nemen tijdens het wandelen.",recommend:"🍿 Snacktip",best:"Popcorn · suikerspin · snack voor onderweg",menu:["Gepofte mais","Suikerspin","Zoete versnaperingen"],location:"Marerijk",reservation:"Niet nodig"}
+ ],
+ "Ruigrijk":[
+  {name:"Station de Oost",tag:"Diverse gerechten & dranken",type:"quick",desc:"Grote stop in Ruigrijk met verschillende snelle opties. Handig rond Carnaval Festival en de attracties in dit deel van het park.",price:"€€",review:"Sterke praktische keuze als je snel wilt eten zonder een restaurantmaaltijd te plannen.",recommend:"👍 Praktisch",best:"Snelle lunch · gezin · brede keuze",menu:["Broodjes","Frites en snacks","Dranken","Kindvriendelijke opties"],location:"Ruigrijk · Station de Oost",reservation:"Geen reservering nodig"},
+  {name:"De Hongerige Machinist",tag:"Frites, snacks & broodjes",type:"quick",desc:"Klassieke snelle hap bij Station de Oost. Vooral geschikt als je weinig tijd wilt verliezen.",price:"€",review:"Niet de meest bijzondere eetervaring, maar wel precies wat je verwacht: snel, makkelijk en kindvriendelijk.",recommend:"🍟 Snelle hap",best:"Friet · snack · korte stop",menu:["Frites","Klassieke snacks","Broodjes","Kindermenu"],location:"Station de Oost",reservation:"Niet nodig"},
+  {name:"'t Melkhuysje",tag:"Churros & milkshakes",type:"snack",desc:"Een ideale zoete stop in Ruigrijk met churros, milkshakes en ijs.",price:"€",review:"Voor een zoete trek één van de duidelijkere keuzes. Vooral leuk als afsluiter na een paar attracties.",recommend:"🍩 Zoete aanrader",best:"Churros · milkshake · kinderen",menu:["Churros","Milkshakes","IJs"],location:"Ruigrijk",reservation:"Niet nodig"},
+  {name:"'t Verwende Nest!",tag:"Koffie & lekkernijen",type:"snack",desc:"Koffie en iets lekkers bij Nest!. Fijne plek voor een korte rustpauze.",price:"€",review:"Vooral de combinatie van koffie, iets zoets en een centrale plek maakt dit een goede tussenstop.",recommend:"☕ Prima pauze",best:"Koffie · gebak · rustmoment",menu:["Koffie en thee","Gebak","Zoete lekkernijen"],location:"Bij Nest!",reservation:"Niet nodig"}
+ ],
+ "Anderrijk":[
+  {name:"Frau Boltes Küche",tag:"Frites, klassieke & vegetarische snacks",type:"quick",desc:"De klassieke snelle hap van de Efteling. Er zijn frites, snacks en de Bengel Buit met kip of uienringen. Er is ook een ruime overdekte zitplek.",price:"€",review:"Sterke keuze als je gewoon lekker friet wilt. De vegetarische keuze maakt hem bovendien geschikt voor een gemengd gezelschap.",recommend:"🍟 Aanrader voor friet",best:"Friet · snelle maaltijd · kinderen",menu:["Frites","Bengel Buit met kip","Bengel Buit met uienringen","Klassieke snacks","Vegetarische snacks"],location:"Anderrijk",reservation:"Niet nodig"},
+  {name:"In de Gelaarsde Kat",tag:"Take-away",type:"quick",desc:"Handige take-away voor broodjes, tosti's en kleine maaltijden. Goed als je onderweg iets wilt meenemen.",price:"€",review:"Niet voor een uitgebreid diner, wel een handige stop wanneer je snel iets wilt meenemen.",recommend:"🥪 Handig onderweg",best:"Broodje · tosti · take-away",menu:["Belegde broodjes","Tosti's","Kleine maaltijden","Dranken"],location:"Bij de uitgang van het Sprookjesbos",reservation:"Niet nodig"},
+  {name:"De Smulpaap",tag:"Frites, snacks & loaded fries",type:"special",desc:"Voor liefhebbers van loaded fries is dit dé locatie om in de gaten te houden. De toppings wisselen regelmatig met seizoensspecials. De Efteling heeft hier onder meer varianten met pulled chicken, vegan paddenstoelenstoof en andere tijdelijke toppings aangeboden.",price:"€€",review:"Eén van de interessantere snacklocaties als je iets uitgebreiders wilt dan gewone friet. Loaded fries zijn hier een echte specialiteit.",recommend:"🏆 Toptip: loaded fries",best:"Loaded fries · stevige snack · seizoensspecials",menu:["Loaded fries — toppings wisselen","Oerfriet met schil","Zoete aardappelwedges","Snacks","Regelmatig vegan varianten"],location:"Anton Pieckplein",reservation:"Niet nodig"},
+  {name:"Het Wapen van Raveleijn",tag:"Restaurant",type:"restaurant",desc:"Een thematische eetervaring rond Raveleijn. Interessant als het eten onderdeel mag zijn van de beleving.",price:"€€€",review:"Vooral interessant voor de sfeer en een wat uitgebreider moment. Controleer vooraf de actuele formule en openingstijden.",recommend:"⚔️ Voor de beleving",best:"Rustiger eten · thema-ervaring",menu:["Actuele gerechten volgens dagmenu","Kindvriendelijke opties","Dranken"],location:"Raveleijn",reservation:"Actuele reserveringsinformatie controleren"}
+ ],
+ "Fantasierijk":[
+  {name:"Pinokkio's pizza & pasta restaurant",tag:"Pizza & pasta",type:"restaurant",desc:"Italiaanse keuken in en rond het Efteling Theater. Een makkelijke publieksfavoriet voor gezinnen.",price:"€€",review:"Goede keuze als je met kinderen reist of gewoon zekerheid wilt: pizza en pasta vallen bijna altijd in de smaak.",recommend:"🍕 Gezinsfavoriet",best:"Pizza · pasta · gezin",menu:["Pizza's","Verse pasta","Kindergerechten","Desserts"],location:"Efteling Theater",reservation:"Reserveren mogelijk/aanbevolen"},
+  {name:"Fabula Wereldkeuken",tag:"Wereldkeuken & Savannebar",type:"restaurant",desc:"Ruime keuze uit wereldse gerechten met vlees, vis en vegan opties. Je kunt binnen of buiten zitten.",price:"€€",review:"Eén van de beste keuzes voor een gezelschap met verschillende voorkeuren. De variatie is groter dan bij de gemiddelde snacklocatie.",recommend:"🏆 Sterke allrounder",best:"Gezin · verschillende smaken · vegan keuze",menu:["Burgers","Wereldgerechten","Vegan gerechten","Salades","Dranken bij de Savannebar"],location:"Fabula",reservation:"Bestellen via locatie/bestelzuil"},
+  {name:"Restaurant Mystique",tag:"Luxe restaurant",type:"restaurant",desc:"De keuze voor wie van het eten zelf een onderdeel van de dag wil maken. Seizoensgebonden gerechten en uitgebreidere service.",price:"€€€€",review:"De beste optie voor een bijzondere maaltijd, maar minder geschikt als je vooral attracties wilt afvinken. Trek hier tijd voor uit.",recommend:"⭐ Voor een bijzondere maaltijd",best:"Luxe · uitgebreid tafelen · bijzondere gelegenheid",menu:["Seizoensgebonden gerechten","Uitgebreide lunch/dineropties","Desserts","Wijn en andere dranken"],location:"Efteling Grand Hotel",reservation:"Reserveren sterk aanbevolen"}
+ ],
+ "Verblijf":[
+  {name:"Restaurant Saga",tag:"Efteling Wonder Hotel",type:"restaurant",desc:"Restaurant in het Efteling Wonder Hotel. Vooral relevant als je een verblijf combineert met een parkbezoek.",price:"€€€",review:"Interessant voor gasten die in het hotel verblijven en niet meer naar het park willen voor het diner.",recommend:"🏨 Handig bij hotelverblijf",best:"Diner buiten het park",menu:["Ontbijt/lunch/diner volgens actuele kaart","Kindvriendelijke opties"],location:"Efteling Wonder Hotel",reservation:"Reserveren aanbevolen"},
+  {name:"Restaurant De Proeftuyn",tag:"Efteling Loonsche Land",type:"restaurant",desc:"Restaurant met seizoens- en streekproducten, kruiden uit de eigen Pluktuyn en een uitgebreide keuze voor ontbijt, lunch en diner. Voor verblijfsgasten is dit de belangrijkste eetlocatie op het park.",price:"€€",review:"Voor jullie verblijf is dit een zeer praktische én leuke keuze. Vooral het diner is interessant door de seizoensspecials en de ambachtelijke vlees-, vis- en vegetarische gerechten. Voor ontbijt in een vakantiewoning kunnen verse broodjes en beleg aan de accommodatie worden bezorgd; er is geen aparte bakkerij nodig.",recommend:"🏕️ Sterke aanrader bij Loonsche Land",best:"Ontbijt · lunch · diner · gezin · verblijf",menu:["Ontbijt met vers brood, jam, eieren, boerenzuivel en cereals","Lunch met gerechten uit de natuur","Ambachtelijk diner met vlees-, vis- en vegetarische gerechten","Seizoensspecials","Pizza of salade laten bezorgen bij de accommodatie"],location:"Efteling Loonsche Land",reservation:"Lunch niet verplicht; diner vooraf reserveren aanbevolen"},
+  {name:"Restaurant Het Eethuys",tag:"Efteling Bosrijk",type:"restaurant",desc:"Restaurant bij Efteling Bosrijk. Handig voor gasten van het vakantiepark die na een parkdag in de buurt willen eten.",price:"€€",review:"Vooral praktisch bij een verblijf in Bosrijk. Voor een parkdag zelf zijn de locaties in het park logischer.",recommend:"🏡 Handig bij Bosrijk",best:"Diner tijdens verblijf",menu:["Ontbijt","Lunch","Diner","Kindvriendelijke gerechten"],location:"Efteling Bosrijk",reservation:"Reserveren/actuele tijden controleren"}
+ ]
+};
+
+
+// Gedetailleerde menukaarten. Prijzen zijn alleen opgenomen wanneer ze uit een actuele kaart of actuele Efteling-informatie konden worden bevestigd.
+const MENU_DATA={
+ "Pinokkio's pizza & pasta restaurant":[
+  ["Pizza","Margherita","€16,50","Vegetarisch","Tomatensaus, mozzarella, verse basilicum"],
+  ["Pizza","Pepperoni","€17,50","","Tomatensaus, mozzarella, pepperoni, pepers, spicy honing"],
+  ["Pizza","Napoletana","€17,50","","Ansjovis, kappertjes, oregano, olijven"],
+  ["Pizza","Pollo","€18,50","","Gekruide kippendij"],
+  ["Pizza","Surf & Turf","€18,50","","Spianata Romana, gamba's, gegrilde paprika, citroenmayonaise"],
+  ["Pizza","Tartufo","€18,50","Vegetarisch","Crème fraîche, mozzarella, truffeltapenade, paddenstoelen, truffelolie, rucola, Parmezaanse kaas"],
+  ["Pizza","Carpaccio di Manzo","€18,50","","Rucola, tomaat, truffelmayonaise, balsamicocrumble, Parmezaanse kaas"],
+  ["Pizza","Quattro Formaggi","€18,50","Vegetarisch","Mozzarella, gorgonzola, fontina, Parmezaanse kaas"],
+  ["Pizza","Diavola","€18,50","","Gekruide kippendij, gegrilde groenten, knoflook"],
+  ["Pasta","Linguini","€18,50","","Geroosterde paprikacrème, basilicumschuim, gepofte tomaten"],
+  ["Pasta","Lasagna","€18,50","","Rundergehakt, mozzarella, basilicum, groenten, tomatensaus"],
+  ["Pasta","Pasta Diavola","€18,50","","Pittige salami, 'Nduja, gegrilde groenten, chili, tomatensaus"],
+  ["Pasta","Tartufo Burrata","€18,50","Vegetarisch","Burrata, paddenstoelen, romige truffelsaus, paddenstoelchips"],
+  ["Pasta","Vis van de dag","€21,00","","Dagverse vis, seizoensgroenten, kreeftensaus"],
+  ["Voorgerecht","Caprese","€9,00","Vegetarisch","Mozzarella, tomaat, basilicum, rucola"],
+  ["Voorgerecht","Zuppa di Pomodoro","€9,00","Vegetarisch","Biologische tomatensoep, broodstengel"],
+  ["Bijgerecht","Insalata Mista","€5,50","Vegetarisch","Gemengde salade, rode ui, komkommer, tomaat, balsamico"],
+  ["Bijgerecht","Chunky Groenten","€5,50","Vegetarisch","Rosevalaardappel, rozemarijn, wortel, knoflook"],
+  ["Dessert","Tiramisu","€10,00","Vegetarisch","Mascarpone, espresso-parfait, cacao, crumble"],
+  ["Dessert","Torta di Mele","€10,00","Vegetarisch","Warm appeltaartje, stracciatella-slagroom, hazelnoot-ijs"],
+  ["Dessert","Affogato","€10,00","Vegetarisch","Espresso, vanille-ijs, friandises"],
+  ["Menu","Menu di Pinokkio 3-gangen","€37,00","","Aperitivo + pizza/pasta + dolce"],
+  ["Kinder","Bambini 3-gangen","€20,00","","Aperitivo + pizza/pasta + dolce"],
+  ["Extra","Korstdippers","€1,50","","Aglio e olio, harissa paprika, aioli of truffel-olie"],
+ ],
+ "Toko Pagode":[
+  ["Snack","6 mini loempia's","€5,50","Vegetarisch",""],["Snack","10 mini loempia's","€8,75","Vegetarisch",""],
+  ["Snack","Kara-age met sesammayo","€7,50","",""],["Snack","Street food bites plate","€12,50","",""],
+  ["Onigiri","Spicy avocado","€6,75","Vegan",""],["Onigiri","Surimi","€6,75","",""],["Onigiri","Chicken teriyaki","€6,75","",""],
+  ["Gyoza","Chicken gyoza","€7,50","",""],["Gyoza","Vegetable gyoza","€7,50","Vegetarisch",""],
+  ["Bao bun","Chicken bao bun","€7,50","",""],["Bao bun","Pork belly bao bun","€8,50","",""],["Bao bun","Vegetarian steak bao bun","€8,50","Vegetarisch",""],
+  ["Dessert","Ice Smash Bao Bun","€6,50","",""],["Drank","Boba tea","€5,95","",""],["Drank","Koffie","vanaf €3,15","",""],["Drank","Thee","€2,95","",""],["Drank","Frisdrank","€4,05","",""],
+ ],
+ "De Smulpaap":[
+  ["Loaded fries","Dutch Style","€7,95","","Runderstoof, Amsterdamse uitjes, rode ui, pepermayo"],
+  ["Loaded fries","Spanish Style","€7,95","","Chorizo, gegrilde paprika, manchego, aioli"],
+  ["Loaded fries","Greek Style","€7,95","","Geroosterde kip, feta, rode ui, tzatziki"],
+  ["Loaded fries","Mexican Style","€7,95","Plantaardig","Chili sin carne, jalapeño, guacamole, zure room, kaassaus"],
+  ["Friet","Oerfriet met schil","Prijs niet gepubliceerd","","Controleer actuele kaart"],
+  ["Snack","Loaded Snack","Prijs niet gepubliceerd","","Assortiment wisselt"],
+ ],
+ "Restaurant Mystique":[
+  ["Premium dining","3-gangen verrassingsmenu","€75,00","Keuze vlees/vis/vegetarisch","Minimaal ca. 2 uur; menu wordt aan tafel samengesteld"],
+  ["Premium dining","4-gangen verrassingsmenu","€90,00","Keuze vlees/vis/vegetarisch","Met tussengerecht"],
+  ["Arrangement","Sappenarrangement bij 3 gangen","+€24,00","",""],["Arrangement","Wijnarrangement bij 3 gangen","+€40,00","",""],
+  ["Arrangement","Sappenarrangement bij 4 gangen","+€32,00","",""],["Arrangement","Wijnarrangement bij 4 gangen","+€50,00","",""],
+ ],
+ "Fabula Wereldkeuken":[
+  ["Burger/Bowl","Burgers & bowls","Prijs niet gepubliceerd","Verschillende opties","Vlees, vis en plantaardige keuzes"],
+  ["Menu","Family Burger Menu","Prijs niet gepubliceerd","","Familieburger, smoothie, knoflook-rozemarijnfrites, salade en saus"],
+  ["Kindermenu","Grommm!-menu","Prijs niet gepubliceerd","","Burger of bowl + snacktomaatjes/fruitsalade + ranja/water"],
+  ["Bijgerecht","Knoflook-rozemarijnfrites","Prijs niet gepubliceerd","Vegan mogelijk",""],["Bijgerecht","Cornribs","Prijs niet gepubliceerd","",""],
+  ["Ontbijt","Ontbijtbroodje ei, spek en kaas","Prijs niet gepubliceerd","","Ook croissant als ontbijtoptie"],
+  ["Lekkernij","Cheesecake / banaan-kokoscake / donut / appelflap","Prijs niet gepubliceerd","Vegan opties beschikbaar",""],
+ ],
+ "Frau Boltes Küche":[
+  ["Friet","Frites","Prijs niet gepubliceerd","",""],["Snack","Bengel Buit met kip","Prijs niet gepubliceerd","",""],["Snack","Bengel Buit met uienringen","Prijs niet gepubliceerd","Vegetarisch",""],["Snack","Klassieke snacks","Prijs niet gepubliceerd","Diverse",""],
+ ],
+ "Het Witte Paard":[
+  ["Zoet","Gebak","Prijs niet gepubliceerd","Diverse",""],["Broodje","Belegde broodjes","Prijs niet gepubliceerd","Diverse",""],["Salade","Salades","Prijs niet gepubliceerd","Diverse",""],["Maaltijd","Warme maaltijden","Prijs niet gepubliceerd","Diverse",""],
+ ],
+ "Station de Oost":[
+  ["Verse Oost","Vers belegde broodjes","Prijs niet gepubliceerd","Diverse",""],["Verse Oost","Salades","Prijs niet gepubliceerd","Diverse",""],["Verse Oost","Fruit & verse sappen","Prijs niet gepubliceerd","",""],["De Brutale Aap","Döner kebab","Prijs niet gepubliceerd","Halal",""],["De Brutale Aap","Turkse pizza","Prijs niet gepubliceerd","Halal",""],["De Hongerige Machinist","Snacks","Prijs niet gepubliceerd","",""],["De Rustende Reiziger","Saucijzenbroodje / koek","Prijs niet gepubliceerd","",""],
+ ],
+ "In de Gelaarsde Kat":[["Broodje","Verse belegde broodjes","Prijs niet gepubliceerd","Diverse","Dagelijks vers"],["Tosti","Tosti's","Prijs niet gepubliceerd","Diverse",""],["Drank","Verse sapjes","Prijs niet gepubliceerd","",""]],
+ "Kleyne Klaroen":[["Drank","Koffie","Prijs niet gepubliceerd","",""],["Lekkernij","Appelflap","Prijs niet gepubliceerd","",""],["Lekkernij","Brownie","Prijs niet gepubliceerd","",""],["Hartig","Saucijzenbroodje","Prijs niet gepubliceerd","",""],["IJs","IJs (zomer)","Prijs niet gepubliceerd","","Seizoensgebonden"]],
+ "'t Melkhuysje":[["Drank","Milkshakes","Prijs niet gepubliceerd","",""],["Snack","Churros","Prijs niet gepubliceerd","",""],["Drank","Dranken","Prijs niet gepubliceerd","",""]],
+ "'t Poffertje":[["Zoet","Poffertjes","Prijs niet gepubliceerd","",""],["Drank","Warme dranken","Prijs niet gepubliceerd","",""]],
+ "'t Verwende Nest!":[["Drank","Koffie & thee","Prijs niet gepubliceerd","",""],["Lekkernij","Gebak & lekkernijen","Prijs niet gepubliceerd","Diverse",""]],
+ "In den Swarte Kat":[["Snack","Versnaperingen","Prijs niet gepubliceerd","",""],["Drank","Dranken","Prijs niet gepubliceerd","",""]],
+ "Polles Keuken":[
+  ["Voorgerecht","Brood met smeersels","€5,25","Vegetarisch",""],["Voorgerecht","Tomatensoep","€5,50","Vegetarisch",""],["Voorgerecht","Soep van het moment","€5,50","","Vraag naar de soep van het moment"],
+  ["Pannenkoek","Kaas","€7,25","Vegetarisch","Hartige pannenkoek"],["Pannenkoek","Spek","€9,25","","Hartige pannenkoek"],["Pannenkoek","Spek, kaas","€10,25","","Hartige pannenkoek"],["Pannenkoek","Ham, kaas","€9,25","","Hartige pannenkoek"],["Pannenkoek","Ham, champignon, kaas","€10,25","","Hartige pannenkoek"],["Pannenkoek","Kip kebab, paprika, rucola, knoflooksaus","€11,25","","Hartige pannenkoek"],
+  ["Pannenkoek","Naturel","€7,25","Vegetarisch","Zoete pannenkoek"],["Pannenkoek","Appel","€9,25","Vegetarisch",""],["Pannenkoek","Banaan, chocoladesaus","€10,25","Vegetarisch",""],["Pannenkoek","Nutella","€9,25","Vegetarisch",""],["Pannenkoek","Vanille-ijs, chocoladesaus, slagroom","€11,25","Vegetarisch",""],
+  ["Specialiteit","Pannenkoek met stroopwafeltjes, witte chocolade en aardbeienjam","€13,25","Vegetarisch","Polles specialiteit"],["Specialiteit","Pannenkoek van de chef","€14,50","","Keuze uit zoet, hartig of plantaardig"],["Salade","Salade van het moment","€15,25","Diverse","Vraag naar de salade van het moment"],
+  ["Kinder","Versier je eigen hartenpannenkoek","€7,25","","Met vers fruit of snoepjes + verrassing"],["Dessert","Mini-appeltaartje","€4,50","Vegetarisch",""],["Bijgerecht","Brood voor 1 persoon","€4,50","",""],["Bijgerecht","Brood voor 4 personen","€14,50","",""]
+],
+ "Restaurant Kashba":[["Broodje","Belegde broodjes","Prijs niet gepubliceerd","Diverse","La Place-assortiment"],["Salade","Salades","Prijs niet gepubliceerd","Diverse",""],["Maaltijd","Warme maaltijden","Prijs niet gepubliceerd","Diverse",""],["Wereld van Sindbad","Oosterse specialiteiten","Prijs niet gepubliceerd","Diverse","Gerechten met oriëntaalse twist"]],
+ "Restaurant De Proeftuyn":[["Ontbijt","Vers brood & ontbijtassortiment","Prijs niet gepubliceerd","Diverse","Voor verblijfsgasten; bezorging van verse broodjes mogelijk"],["Lunch","Lunchgerechten","Prijs niet gepubliceerd","Diverse","Seizoens- en streekproducten"],["Diner","Ambachtelijke vlees-, vis- en vegetarische gerechten","Prijs niet gepubliceerd","Diverse","Seizoensgebonden"],["Bezorging","Pizza of salade","Prijs niet gepubliceerd","Diverse","Bij de accommodatie laten bezorgen"]],
+ "Restaurant Het Eethuys":[["Ontbijt","Ontbijt","Prijs niet gepubliceerd","Diverse",""],["Lunch","Lunch","Prijs niet gepubliceerd","Diverse",""],["Diner","Diner","Prijs niet gepubliceerd","Diverse","Kindvriendelijke opties"]],
+ "Restaurant Saga":[["Ontbijt","Ontbijt","Prijs niet gepubliceerd","Diverse",""],["Lunch","Lunch","Prijs niet gepubliceerd","Diverse",""],["Diner","Diner","Prijs niet gepubliceerd","Diverse",""],
+ ],
+ "Het Wapen van Raveleijn":[["Diner","Thematische maaltijd","Prijs niet gepubliceerd","Diverse","Actuele formule en menu controleren"]]
+};
+
+const ATTRACTION_INFO={
+"Danse Macabre":{year:"2024",type:"spookspektakel",history:"De opvolger van het Spookslot. Danse Macabre bouwde voort op het klassieke griezelthema, maar kreeg een volledig nieuwe attractie en een draaiend transportsysteem.",tip:"Let op de bijzondere muziek, het decor en het effect van de draaiende vloer."},
+"Baron 1898":{year:"2015",type:"dive coaster",history:"Opende in 2015 als de eerste dive coaster van Nederland. Het verhaal draait om mijnbaron Gustave Hooghmoed, goud en de Witte Wieven.",tip:"De vrije val is 37,5 meter; de trein duikt met bijna 90 km/u de mijn in."},
+"Hooghmoed":{year:"2026",type:"vrije val-attractie",history:"Nieuwe familie-attractie naast Baron 1898, ontwikkeld als kleinschaliger aanvulling op het gebied van de Baron. Het verhaal plaatst je als schoorsteenveger in de wereld van Gustave Hooghmoed.",tip:"Een mooie optie als Baron 1898 te spannend of te hoog is."},
+"Joris en de Draak":{year:"2010",type:"houten achtbaan",history:"Sinds 2010 racen twee treinen tegen elkaar: Water en Vuur. De achtbaan verving de Pegasus en werd een nieuwe klassieker van Ruigrijk.",tip:"Kies Water of Vuur en kijk welke kant wint."},
+"Symbolica":{year:"2017",type:"darkride",history:"Opende op 1 juli 2017 ter gelegenheid van het 65-jarig jubileum. Het is een trackless darkride door het Paleis der Fantasie met drie verschillende tours.",tip:"Probeer tijdens een volgende rit een andere tour."},
+"De Vliegende Hollander":{year:"2007",type:"waterachtbaan",history:"Een combinatie van darkride en achtbaan, geïnspireerd op de legende van de Vliegende Hollander. De attractie voert van een spookachtig schip naar een spectaculaire buitenrit.",tip:"De overgang van indoor verhaal naar buitenrit is het hoogtepunt."},
+"Max & Moritz":{year:"2020",type:"familie-achtbaan",history:"Opende in 2020 op de plek van de voormalige Bobbaan. Twee banen vormen een race tussen de ondeugende broers Max en Moritz.",tip:"Rijd beide banen voor de volledige ervaring."},
+"Sprookjesbos":{year:"1952",type:"wandeling door sprookjes",history:"Het hart van de Efteling opende in 1952 met tien sprookjes. Sindsdien is het uitgegroeid tot een levend prentenboek met tientallen sprookjes en figuren.",tip:"Maak er een aparte challenge van: vink ieder sprookje af."},
+"Droomvlucht":{year:"1993",type:"darkride",history:"Bedacht voor het 40-jarig jubileum. De opening werd uitgesteld door problemen met het transportsysteem; in april 1993 ging Droomvlucht uiteindelijk open.",tip:"Let vooral op de zwevende steden en het rijk van de trollen."},
+"Python":{year:"1981",type:"achtbaan",history:"Opende in 1981 en was toen de grootste en spectaculairste achtbaan op het Europese vasteland. De baan werd later volledig vernieuwd met een nieuw railsysteem.",tip:"Een historische Efteling-klassieker én een van de belangrijkste achtbanen uit de jaren 80."},
+"Villa Volta":{year:"1996",type:"mad house",history:"De eerste Mad House van Europa. Het verhaal gaat over Hugo van den Loonsche Duynen, een vervloekte rover die een vloek over zijn huis bracht.",tip:"Luister goed naar het verhaal van de vloek voordat de kamer gaat bewegen."},
+"Pagode":{year:"1987",type:"uitzichtattractie",history:"De Thaise zweeftempel werd in 1987 geopend en brengt bezoekers ongeveer 45 meter boven het park.",tip:"Bij helder weer is het uitzicht over de Efteling bijzonder mooi."},
+"Piraña":{year:"1983",type:"wildwaterbaan",history:"Opende in 1983 en werd een van de grote publieksfavorieten van de Efteling. Het thema combineert Zuid-Amerikaanse en Midden-Amerikaanse invloeden.",tip:"De kans om echt nat te worden is groot."},
+"Vogel Rok":{year:"1998",type:"indoor achtbaan",history:"Opende in 1998 als overdekte achtbaan waarin je in het donker door het verhaal van Sinbad en de reusachtige vogel Rok reist.",tip:"Je ziet weinig van de baan; de snelheid voelt daardoor extra hoog."},
+"Sirocco":{year:"1988",type:"draaiende schuitjes",history:"De attractie begon als Monsieur Cannibale-gebied en werd later gethematiseerd als onderdeel van de Wereld van Sindbad. De draaiende bootjes zorgen voor een onvoorspelbare rit.",tip:"Hoe harder je draait, hoe intenser de rit."},
+"Archipel":{year:"2019",type:"speel- en watergebied",history:"Een avontureneiland in de Wereld van Sindbad, bedoeld als interactieve speelervaring voor vooral jongere bezoekers.",tip:"Ideaal als kinderen even energie kwijt moeten."},
+"Carnaval Festival":{year:"1984",type:"darkride",history:"Opende in 1984 en is ontworpen als een vrolijke wereldreis met Jokie en Jet. Het iconische deuntje en de kleurrijke decors zijn al decennialang herkenbaar.",tip:"Een echte Efteling-klassieker; de rit duurt ongeveer acht minuten."},
+"Fata Morgana":{year:"1986",type:"darkride",history:"De Verboden Stad opende in 1986 en bracht de Efteling een grootse boottocht door een Oosterse fantasiewereld.",tip:"Kijk naar de vele kleine scènes; er is veel te ontdekken."},
+"Fabula":{year:"2019",type:"4D-film",history:"Verving PandaDroom. De film en omgeving werden vernieuwd in samenwerking met Aardman. Het verhaal volgt een jonge beer die tijdens een droom levenslessen leert.",tip:"De 4D-effecten zijn onderdeel van de ervaring, niet alleen de film."},
+"Stoomtrein":{year:"1968",type:"rondrit",history:"Het oorspronkelijke spoor werd in 1968 gebouwd. De Efteling beschikt over historische stoomlocomotieven en een spoor van ongeveer één kilometer.",tip:"Een rustige manier om het park te bekijken en je voeten rust te geven."},
+"Stoomcarrousel":{year:"1956",type:"draaimolen",history:"De Stoomcarrousel is een van de oudste grote attracties van het park. De carrousel wordt aangedreven door een echte stoommachine en is rijk gedecoreerd.",tip:"Let op de originele details en het stoommechanisme."},
+"Halve Maen":{year:"1982",type:"schipschommel",history:"Opende in 1982 en was onderdeel van de periode waarin de Efteling meer spectaculaire attracties toevoegde voor tieners en volwassenen.",tip:"Ga aan de buitenkant zitten als je de grootste uitslag wilt voelen."},
+"De Oude Tufferbaan":{year:"1984",type:"oldtimerbaan",history:"Opende in 1984 als een nostalgische rondrit met oldtimers en is sindsdien een geliefde familieattractie.",tip:"Vooral leuk met jongere kinderen die zelf willen sturen."},
+"De Monorail":{year:"1990",type:"monorail",history:"De monorail voert boven het Lavenlaar langs de woningen en werkplaatsen van het Volk van Laaf.",tip:"Kijk goed naar de Laven: er gebeurt overal iets."},
+"Gondoletta":{year:"1981",type:"boottocht",history:"De rustige boottocht vaart door de grote vijvers van de Efteling en bestaat al sinds de periode waarin het park zich sterk uitbreidde met attracties voor alle leeftijden.",tip:"Een goede rustpauze tijdens een drukke dag."},
+"Kinderspoor":{year:"1954",type:"traptreintjes",history:"Een historische kinderattractie waarin kinderen zelf met kleine treintjes over een parcours rijden.",tip:"Laat kinderen zelf rijden; het is juist de charme van deze attractie."},
+"Kleuterhof":{year:"1990",type:"speeltuin",history:"Een speelgebied voor de jongste bezoekers, ontworpen als laagdrempelige plek om te klimmen, spelen en ontdekken.",tip:"Handig als de grotere attracties even te veel worden."},
+"Kindervreugd":{year:"1954",type:"speeltuin",history:"Een van de oudere speelgebieden van de Efteling en onderdeel van de lange traditie van gratis speelplekken in het park.",tip:"Leuke afwisseling naast de grote attracties."},
+"Nest!":{year:"2021",type:"speelbos",history:"Een groot interactief speelgebied waarin kinderen kunnen klimmen en klauteren. Het ontwerp sluit aan bij de natuurlijke omgeving.",tip:"Neem extra tijd als je kinderen hebt die graag klimmen."},
+"Anton Pieckplein":{year:"2003",type:"nostalgisch plein",history:"Het plein brengt verschillende klassieke kermisattracties samen in de herkenbare stijl van Anton Pieck.",tip:"Niet alleen voor attracties: kijk ook naar de details van de gevels."},
+"Het Volk van Laaf":{year:"1989",type:"themagebied",history:"Het Lavenlaar werd in 1989 geopend. De bewoners, huizen en verhalen van het Laafse volk vormen samen een wandelgebied met veel verborgen details.",tip:"Zoek naar kleine scènes en luister naar de geluiden."},
+"Efteling Museum":{year:"2003",type:"museum",history:"Het museum vertelt de geschiedenis van de Efteling en toont ontwerpen, maquettes, kostuums en historische objecten.",tip:"Een ideale plek voor liefhebbers van oude Efteling-attracties."},
+"Diorama":{year:"1971",type:"miniatuurwereld",history:"De Diorama is een grote miniatuurwereld met treinen en landschappen. Het is een van de klassieke rustige attracties van de Efteling.",tip:"Neem de tijd; er bewegen veel kleine elementen."},
+"Holle Bolle Gijs":{year:"1959",type:"Efteling-icoon",history:"De eerste Holle Bolle Gijs verscheen in 1959. Het pratende figuur dat papier eet werd een van de bekendste symbolen van de Efteling.",tip:"Een bezoek telt natuurlijk pas echt als je een papiertje hebt gevoerd."},
+"Game Gallery":{year:"1981",type:"spellenhal",history:"De Game Gallery werd onderdeel van het vernieuwde aanbod in de periode waarin de Efteling meer attracties voor oudere bezoekers toevoegde.",tip:"Een leuke korte stop als je even iets anders wilt doen."}
+};
+
+const SPROOKJES=[
+["De Prinses op de Erwt","Een prinses moet bewijzen dat ze echt een prinses is door een erwt onder een stapel matrassen te voelen."],
+["De zes Zwanen","Prinses Elisa probeert haar zes broers te bevrijden van een betovering waardoor zij in zwanen zijn veranderd."],
+["Pinokkio","De houten pop Pinokkio leert dat eerlijkheid en verantwoordelijkheid belangrijk zijn voordat hij een echte jongen kan worden."],
+["Sprookjesboom","De levende Sprookjesboom vertelt verhalen uit het bos en reageert samen met zijn bewoners op bezoekers."],
+["Hans en Grietje","Twee kinderen verdwalen in het bos en komen terecht bij een huis van snoep, waar een heks hen probeert te vangen."],
+["Klein Duimpje","De kleinste van zeven broers weet met slimheid zijn familie door gevaarlijke situaties heen te loodsen."],
+["Assepoester","Een meisje dat door haar stiefmoeder wordt onderdrukt, krijgt hulp van een goede fee en ontmoet de prins."],
+["De Draak","Een enorme draak bewaakt een schat en wordt door een dappere ridder uitgedaagd."],
+["De Indische Waterlelies","Een sprookje van koningin Fabiola over prinses Anura en haar zusters, die veranderen in waterlelies."],
+["De Kikkerkoning","Een prinses moet haar belofte aan een kikker nakomen, waarna de betovering wordt verbroken."],
+["De kleine Zeemeermin","Een zeemeermin verlangt naar de mensenwereld en naar een leven buiten de zee."],
+["De magische Klok","Een wonderlijke klok vormt het decor voor een verhaal waarin tijd en magie samenkomen."],
+["De nieuwe Kleren van de Keizer","Een ijdele keizer wordt door bedriegers overtuigd dat hij prachtige kleding draagt die alleen slimme mensen kunnen zien."],
+["De rode Schoentjes","Een meisje krijgt betoverde rode schoentjes die haar dwingen te blijven dansen."],
+["De Trollenkoning","De Trollenkoning waakt over zijn rijk en houdt niet van mensen die zijn wereld verstoren."],
+["De Tuinman en de Fakir","Een fakir probeert een tuinman te overtuigen dat hij met magie een onmogelijke taak kan volbrengen."],
+["De Wolf en de zeven Geitjes","Een wolf probeert zeven jonge geitjes te misleiden wanneer hun moeder van huis is."],
+["De zes Dienaren","Een prins krijgt hulp van zes uitzonderlijke dienaren met ieder een bijzondere gave."],
+["Doornroosje","Een prinses valt door een vloek in een diepe slaap en wordt pas na vele jaren weer wakker."],
+["Ezeltje strek je","Een wonderbaarlijk ezeltje kan goudstukken produceren, maar hebzucht brengt het geheim in gevaar."],
+["Het Bruidskleed van Genoveva","Een sage over Genoveva en een bijzonder bruidskleed dat verbonden is met liefde en trouw."],
+["Het Meisje met de Zwavelstokjes","Een arm meisje probeert op oudejaarsavond warm te blijven en ziet in haar lucifers prachtige visioenen."],
+["Het stoute Prinsesje","Een prinsesje moet leren dat haar gedrag gevolgen heeft en dat niet alles zomaar kan."],
+["Het Kabouterdorp","Een dorp vol kabouters toont het dagelijks leven van kleine bewoners van het Sprookjesbos."],
+["Kleine Boodschap","Een piepklein verhaal en een kleine boodschap, passend bij een van de vele kleine wonderen van het bos."],
+["Raponsje","Een meisje met extreem lang haar zit opgesloten in een toren en gebruikt haar haar om bezoek mogelijk te maken."],
+["Repelsteeltje","Een geheimzinnig mannetje helpt een wanhopige molenaarsdochter, maar vraagt daarvoor een hoge prijs."],
+["Roodkapje","Roodkapje gaat door het bos naar haar grootmoeder en krijgt te maken met de sluwe wolf."],
+["Sneeuwwitje","Een prinses vlucht voor haar jaloerse stiefmoeder en vindt bescherming bij zeven dwergen."],
+["Vrouw Holle","Een meisje dat hard werkt wordt beloond, terwijl haar luie stiefzus een heel andere beloning krijgt."]
+];
+const fairyKey='mijn-efteling-sprookjes-v1';
+let fairyDone=JSON.parse(localStorage.getItem(fairyKey)||'{}');
+function saveFairy(){localStorage.setItem(fairyKey,JSON.stringify(fairyDone))}
+
+// Holle Bolle Gijs challenge: 11 Gijzen volgens het Efteling-archief.
+const GIJZEN=[
+ ["Holle Bolle Gijs","Speeltuin","De allereerste Gijs verscheen in 1959 in de Speeltuin. Hij werd het gezicht van de papiervretende Gijzenfamilie.","De oorspronkelijke Gijs en het begin van de traditie."],
+ ["Wakkere Gijs","Speeltuin","Vlak bij de eerste Gijs staat Wakkere Gijs. Hij is een van de bekende vroege varianten uit de Gijzenfamilie.","Zijn naam is een knipoog naar de andere, minder wakkere Gijzen."],
+ ["Moeder Gijs","Bij de Vlindermolen","Moeder Gijs draagt twee Baby Gijzen op haar armen. Samen vormen zij een van de opvallendste Gijzen uit de Speeltuin.","Kijk goed: de twee Baby Gijzen horen bij dezelfde familieopstelling."],
+ ["Baby Gijs 1","Bij de Vlindermolen","Een van de twee Baby Gijzen zit op de arm van Moeder Gijs en roept om papier.","De Baby Gijzen zijn onderdeel van de Moeder Gijs-opstelling."],
+ ["Baby Gijs 2","Bij de Vlindermolen","De tweede Baby Gijs zit eveneens bij Moeder Gijs en doet vrolijk mee met het papiervreten.","Samen met Baby Gijs 1 vormt hij de tweeling bij de Vlindermolen."],
+ ["Baby Gijs","Kindervreugd","In speeltuin Kindervreugd zit Baby Gijs te kraaien om papier.","Een aparte Baby Gijs naast de familie bij de Vlindermolen."],
+ ["Wagen Gijs","Sprookjesbos","Wagen Gijs bevindt zich in het Sprookjesbos en is vormgegeven rond een wagen.","Hij is een van de oudere bijzondere Gijzen in het park."],
+ ["Opa Gijs","Sprookjesbos","Opa Gijs is een van de Gijzen die in het Sprookjesbos te vinden zijn.","Een herkenbare oudere telg van de Gijzenfamilie."],
+ ["Tiroler Gijs","Ruigrijk","Tiroler Gijs stond oorspronkelijk bij de Bob en roept bezoekers toe om papier te voeren.","Zijn naam en uiterlijk verwijzen naar de Alpen en de voormalige Bobbaan."],
+ ["Matroos Gijs","Ruigrijk, achter het voormalige Spookslot","Matroos Gijs staat achter het voormalige Spookslot en is vormgegeven als zeeman.","Zijn locatie en nautische uiterlijk maken hem makkelijk herkenbaar."],
+ ["Kapitein Gijs","Bij de Python","Kapitein Gijs staat met zijn kanon in Ruigrijk. Hij stond vroeger in het Sprookjesbos.","De kapitein verhuisde later naar zijn huidige plek bij de Python."]
+];
+const gijsKey='mijn-efteling-gijzen-v1';
+let gijsDone=JSON.parse(localStorage.getItem(gijsKey)||'{}');
+function saveGijs(){localStorage.setItem(gijsKey,JSON.stringify(gijsDone))}
+function gijsDoneCount(){return GIJZEN.filter(g=>gijsDone[g[0]]).length}
+function buildGijsList(){
+ const wrap=document.createElement('div'); wrap.className='tale-list';
+ const done=gijsDoneCount();
+ wrap.innerHTML='<div class="info-title">🗑️ Holle Bolle Gijs: '+done+' / '+GIJZEN.length+' gevoerd</div>'+progressBar(done/GIJZEN.length*100)+'<div class="food-note">Voer iedere Gijs minstens één papiertje. Vink hem daarna af om je challenge bij te houden.</div>';
+ GIJZEN.forEach(g=>{
+  const d=document.createElement('details'); d.className='tale-details'+(gijsDone[g[0]]?' tale-done':'');
+  const sum=document.createElement('summary'); sum.textContent=g[0];
+  const label=document.createElement('label'); label.className='tale-check'; label.innerHTML='Gevoerd <input type="checkbox" '+(gijsDone[g[0]]?'checked':'')+'>';
+  label.querySelector('input').onclick=e=>e.stopPropagation();
+  label.querySelector('input').onchange=e=>{gijsDone[g[0]]=e.target.checked;saveGijs();render()};
+  sum.appendChild(label); d.appendChild(sum);
+  const body=document.createElement('div'); body.className='tale-body';
+  body.innerHTML='<div><strong>📍 '+g[1]+'</strong></div><div>'+g[2]+'</div><div><strong>💡 Wist je dat?</strong> '+g[3]+'</div>';
+  addPhotoBox(body,'gijs',g[0]);
+  d.appendChild(body); wrap.appendChild(d);
+ });
+ return wrap;
+}
+function buildGijsChallenge(){return buildGijsList()}
+
+const RIJK_ORDER=["Reizenrijk","Marerijk","Ruigrijk","Anderrijk","Fantasierijk","Verblijf"];
+const PARK_RIJK_ORDER=["Reizenrijk","Marerijk","Ruigrijk","Anderrijk","Fantasierijk"];
+
+const VALID_DAYS=['2026-08-10','2026-08-11','2026-08-12','2026-08-13','2026-08-14'];
+const key='mijn-efteling-tellingen-v2'; // zelfde sleutel als v2: bestaande tellingen blijven behouden
+const favKey='mijn-efteling-favorieten-v3';
+const rideLogKey='mijn-efteling-ritlog-v1';
+const darkKey='mijn-efteling-donker-v3';
+let data=JSON.parse(localStorage.getItem(key)||'{}');
+let favSet=new Set(JSON.parse(localStorage.getItem(favKey)||'[]'));
+let rideLog=JSON.parse(localStorage.getItem(rideLogKey)||'{}');
+let mode='day'; // 'day' | 'overview' | 'eten' | 'challenges' | 'photos'
+
+const day=document.getElementById('day'),search=document.getElementById('search'),sort=document.getElementById('sort');
+const list=document.getElementById('list'),total=document.getElementById('total'),reset=document.getElementById('reset');
+const shareBtn=document.getElementById('share');
+const tabDay=document.getElementById('tabDay'),tabOverview=document.getElementById('tabOverview'),tabEten=document.getElementById('tabEten'),tabChallenges=document.getElementById('tabChallenges'),tabPhotos=document.getElementById('tabPhotos'),tabTrivia=document.getElementById('tabTrivia');
+const tools=document.getElementById('tools');
+const footer=document.getElementById('footer'),darkToggle=document.getElementById('darkToggle');
+
+function dayData(d){data[d]=data[d]||{};return data[d]}
+function save(){localStorage.setItem(key,JSON.stringify(data))}
+function saveFavs(){localStorage.setItem(favKey,JSON.stringify([...favSet]))}
+function grandTotal(){return VALID_DAYS.reduce((sum,d)=>sum+Object.values(data[d]||{}).reduce((a,b)=>a+b,0),0)}
+function overviewCount(name){return VALID_DAYS.reduce((sum,d)=>sum+((data[d]||{})[name]||0),0)}
+
+// ---- Donkere modus ----
+function applyDark(on){
+ document.body.classList.toggle('dark',on);
+ darkToggle.textContent=on?'☀️':'🌙';
+ localStorage.setItem(darkKey,on?'1':'0');
+}
+function saveRideLog(){localStorage.setItem(rideLogKey,JSON.stringify(rideLog));}
+function addRideLog(dayKey,name){
+ const now=new Date();
+ const entry={id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random()),name,at:now.toISOString(),wait:effectiveWait(name)};
+ if(!Array.isArray(rideLog[dayKey])) rideLog[dayKey]=[];
+ rideLog[dayKey].push(entry);
+ saveRideLog();
+}
+function removeRideLog(dayKey,name){
+ const arr=Array.isArray(rideLog[dayKey])?rideLog[dayKey]:[];
+ for(let i=arr.length-1;i>=0;i--){if(arr[i].name===name){arr.splice(i,1);break;}}
+ rideLog[dayKey]=arr;saveRideLog();
+}
+
+applyDark(localStorage.getItem(darkKey)==='1');
+darkToggle.onclick=()=>applyDark(!document.body.classList.contains('dark'));
+
+// ---- Vandaag automatisch selecteren ----
+(function selectToday(){
+ const d=new Date();
+ const p=n=>String(n).padStart(2,'0');
+ const iso=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+ if(VALID_DAYS.includes(iso)) day.value=iso;
+})();
+
+// ---- Live wachttijden via Queue-Times.com ----
+let waitMap={},waitsOk=false,waitsFetching=false;
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'')}
+const aliasMap={
+ 'sprookjesbos':['fairytaleforest'],
+ 'demonorail':['monorail'],
+ 'hetvolkvanlaaf':['volkvanlaaf'],
+ 'stoomtrein':['stoomtreinmarerijk','stoomtreinruigrijk']
+};
+function getWaitFor(name){
+ const k=norm(name);
+ if(waitMap[k]) return waitMap[k];
+ const al=aliasMap[k];
+ if(al){
+  const matches=al.map(a=>waitMap[a]).filter(Boolean);
+  if(matches.length){
+   const openOnes=matches.filter(m=>m.open);
+   if(openOnes.length) return {open:true,wait:Math.min(...openOnes.map(m=>m.wait))};
+   return {open:false,wait:0};
+  }
+ }
+ return null;
+}
+function waitBadge(name){
+ if(!waitsOk) return '';
+ const w=getWaitFor(name);
+ if(!w) return '';
+ if(!w.open) return '<span class="wait wait-closed">gesloten</span>';
+ const cls=w.wait<=15?'wait-green':(w.wait<=30?'wait-orange':'wait-red');
+ return '<span class="wait '+cls+'">⏱ '+w.wait+' min</span>';
+}
+const QT_URL='https://queue-times.com/parks/160/queue_times.json';
+const QT_ATTEMPTS=[
+ QT_URL,
+ 'https://corsproxy.io/?url='+encodeURIComponent(QT_URL),
+ 'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(QT_URL),
+ 'https://api.allorigins.win/raw?url='+encodeURIComponent(QT_URL)
+];
+let waitsError='';
+
+async function tryFetchJson(url){
+ const res=await fetch(url,{cache:'no-store'});
+ if(!res.ok) throw new Error('HTTP '+res.status);
+ return res.json();
+}
+async function fetchWaits(){
+ if(waitsFetching) return;
+ waitsFetching=true;
+ let j=null;
+ for(const url of QT_ATTEMPTS){
+  try{ j=await tryFetchJson(url); break; }
+  catch(err){ console.warn('Wachttijden ophalen mislukt via',url,err); }
+ }
+ if(j){
+  const map={};
+  const add=r=>{map[norm(r.name)]={open:r.is_open,wait:r.wait_time}};
+  (j.lands||[]).forEach(l=>(l.rides||[]).forEach(add));
+  (j.rides||[]).forEach(add);
+  waitMap=map;waitsOk=true;waitsError='';
+ }else{
+  waitsOk=false;
+  waitsError='Live wachttijden nu niet beschikbaar (verbindingsprobleem)';
+ }
+ waitsFetching=false;
+ render();
+ renderFooter();
+}
+setInterval(fetchWaits,120000);
+
+function effectiveWait(name){
+ const w=getWaitFor(name);
+ if(!w||!w.open) return null;
+ return w.wait;
+}
+function waitCompare(a,b,dir){
+ const wa=effectiveWait(a.name),wb=effectiveWait(b.name);
+ if(wa===null&&wb===null) return a.name.localeCompare(b.name,'nl');
+ if(wa===null) return 1;
+ if(wb===null) return -1;
+ return dir==='asc'?wa-wb:wb-wa;
+}
+
+// ---- Weer via Open-Meteo (Kaatsheuvel) ----
+const WEATHER_URL='https://api.open-meteo.com/v1/forecast?latitude=51.6519&longitude=5.0505&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=Europe%2FAmsterdam&forecast_days=16';
+let weatherData=null,weatherOk=false;
+function weatherIcon(code){
+ if(code===0) return '☀️';
+ if(code===1||code===2) return '🌤️';
+ if(code===3) return '☁️';
+ if(code===45||code===48) return '🌫️';
+ if([51,53,55,56,57,80,81,82].includes(code)) return '🌦️';
+ if([61,63,65,66,67].includes(code)) return '🌧️';
+ if([71,73,75,77,85,86].includes(code)) return '🌨️';
+ if([95,96,99].includes(code)) return '⛈️';
+ return '🌡️';
+}
+async function fetchWeather(){
+ try{
+  const res=await fetch(WEATHER_URL,{cache:'no-store'});
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  weatherData=await res.json();
+  weatherOk=true;
+ }catch(e){
+  console.warn('Weer ophalen mislukt',e);
+  weatherOk=false;
+ }
+ renderWeather();
+ renderHeaderStats();
+ insertAdventureCard();
+}
+setInterval(fetchWeather,15*60*1000);
+function renderWeather(){
+ const wn=document.getElementById('weatherLine');
+ if(wn){
+  wn.textContent=(weatherOk&&weatherData&&weatherData.current)
+   ?'📍 Kaatsheuvel · '+weatherIcon(weatherData.current.weather_code)+' '+Math.round(weatherData.current.temperature_2m)+'°C nu'
+   :'';
+ }
+ const df=document.getElementById('dayForecast');
+ if(df){
+  let txt='';
+  if(mode==='day'&&weatherOk&&weatherData&&weatherData.daily){
+   const idx=weatherData.daily.time.indexOf(day.value);
+   if(idx!==-1){
+    const max=Math.round(weatherData.daily.temperature_2m_max[idx]);
+    const min=Math.round(weatherData.daily.temperature_2m_min[idx]);
+    txt='Verwachting: '+weatherIcon(weatherData.daily.weather_code[idx])+' '+min+'° – '+max+'°C';
+   }
+  }
+  df.textContent=txt;
+  df.style.display=(mode==='day'&&txt)?'':'none';
+ }
+}
+
+// ---- Foto's per attractie / sprookje / Gijs ----
+const photoDBName='mijn-efteling-fotos-v1';
+const photoStore='photos';
+let photoDbPromise=null;
+function openPhotoDB(){
+ if(photoDbPromise) return photoDbPromise;
+ photoDbPromise=new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(new Error('IndexedDB niet beschikbaar'));return;}
+  const req=indexedDB.open(photoDBName,1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(photoStore)) req.result.createObjectStore(photoStore);};
+  req.onsuccess=()=>resolve(req.result); req.onerror=()=>reject(req.error);
+ });
+ return photoDbPromise;
+}
+async function getPhoto(key){
+ try{const db=await openPhotoDB();return await new Promise((res,rej)=>{const r=db.transaction(photoStore,'readonly').objectStore(photoStore).get(key);r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error);});}catch(e){console.warn('Foto ophalen mislukt',e);return null;}
+}
+async function putPhoto(key,blob){
+ const db=await openPhotoDB();
+ return new Promise((res,rej)=>{const r=db.transaction(photoStore,'readwrite').objectStore(photoStore).put({blob,date:new Date().toISOString()},key);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});
+}
+async function deletePhoto(key){
+ const db=await openPhotoDB();
+ return new Promise((res,rej)=>{const r=db.transaction(photoStore,'readwrite').objectStore(photoStore).delete(key);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});
+}
+function photoKey(type,name){return type+'::'+name;}
+function addPhotoBox(parent,type,name){
+ const box=document.createElement('div'); box.className='photo-box';
+ const title=document.createElement('div'); title.innerHTML='<strong>📷 Jouw foto</strong>'; box.appendChild(title);
+ const actions=document.createElement('div');actions.className='photo-actions';
+ const input=document.createElement('input');input.type='file';input.accept='image/*';input.capture='environment';input.style.display='none';
+ const take=document.createElement('button');take.className='photo-btn';take.textContent='📷 Foto maken';take.onclick=()=>input.click();
+ const choose=document.createElement('button');choose.className='photo-btn';choose.textContent='🖼️ Kies foto';choose.onclick=()=>{input.removeAttribute('capture');input.click();};
+ actions.append(take,choose); box.appendChild(actions); box.appendChild(input);
+ const preview=document.createElement('div');preview.className='photo-preview';box.appendChild(preview);
+ input.onchange=async()=>{const file=input.files&&input.files[0];if(!file)return;try{await putPhoto(photoKey(type,name),file);await renderPhoto(box,type,name);}catch(e){alert('Opslaan van de foto is niet gelukt.');console.error(e);}input.value='';};
+ renderPhoto(box,type,name); parent.appendChild(box); return box;
+}
+async function renderPhoto(box,type,name){
+ const preview=box.querySelector('.photo-preview'); if(!preview)return; preview.innerHTML='';
+ const item=await getPhoto(photoKey(type,name)); if(!item)return;
+ const url=URL.createObjectURL(item.blob); const img=document.createElement('img');img.src=url;img.alt='Foto van '+name;preview.appendChild(img);
+ const del=document.createElement('button');del.className='photo-btn';del.textContent='🗑️ Foto verwijderen';del.style.marginTop='7px';del.onclick=async()=>{if(confirm('Foto van '+name+' verwijderen?')){await deletePhoto(photoKey(type,name));renderPhoto(box,type,name);}};preview.appendChild(del);
+ const date=document.createElement('div');date.className='photo-date';date.textContent='Opgeslagen op '+new Date(item.date).toLocaleString('nl-NL');preview.appendChild(date);
+}
+
+async function getAllPhotos(){
+ try{
+  const db=await openPhotoDB();
+  return await new Promise((res,rej)=>{
+   const r=db.transaction(photoStore,'readonly').objectStore(photoStore).getAll();
+   r.onsuccess=()=>res(r.result||[]); r.onerror=()=>rej(r.error);
+  });
+ }catch(e){console.warn('Foto-overzicht mislukt',e);return [];}
+}
+
+function photoEntryNames(){
+ const out=[];
+ for(const x of items) out.push({type:'attraction',name:x.name,group:'Attracties',realm:x.category});
+ for(const [n] of SPROOKJES) out.push({type:'fairy',name:n,group:'Sprookjesbos',realm:'Marerijk'});
+ for(const g of GIJZEN) out.push({type:'gijs',name:g[0],group:'Holle Bolle Gijzen',realm:/Speeltuin|Vlindermolen|Kindervreugd|Sprookjesbos/i.test(g[1])?'Marerijk':'Ruigrijk',location:g[1]});
+ return out;
+}
+
+async function getAllPhotoKeys(){
+ try{
+  const db=await openPhotoDB();
+  return await new Promise((res,rej)=>{
+   const r=db.transaction(photoStore,'readonly').objectStore(photoStore).openCursor(); const keys=new Set();
+   r.onsuccess=()=>{const c=r.result;if(!c){res(keys);return;}keys.add(String(c.key));c.continue();};
+   r.onerror=()=>rej(r.error);
+  });
+ }catch(e){return new Set();}
+}
+function entryRealm(e){return e.realm||'Marerijk'}
+function realmClass(realm){return 'frame-'+norm(realm)}
+
+function entryThemeClass(e){
+ if(e.type==='fairy') return 'theme-sprookjes';
+ if(e.type==='gijs') return 'theme-gijs';
+ return themeClass(e.name);
+}
+function entryThemeLabel(e){
+ if(e.type==='fairy') return 'Sprookjeswereld';
+ if(e.type==='gijs') return 'Papier hier!';
+ return themeLabel(e.name);
+}
+async function renderPhotos(){
+ list.innerHTML='<div class="loading-card">📸 Foto-overzicht laden…</div>';
+ const dbItems=await getAllPhotos();
+ const byKey=new Map(dbItems.map(v=>[v && v.blob ? null : null,v]));
+ // Keys are not included by getAll(), so read them together.
+ let rows=[];
+ try{
+  const db=await openPhotoDB();
+  rows=await new Promise((res,rej)=>{
+   const r=db.transaction(photoStore,'readonly').objectStore(photoStore).openCursor(); const a=[];
+   r.onsuccess=()=>{const c=r.result;if(!c){res(a);return;}a.push({key:c.key,value:c.value});c.continue();};
+   r.onerror=()=>rej(r.error);
+  });
+ }catch(e){}
+ const photoMap=new Map(rows.map(r=>[String(r.key),r.value]));
+ const entries=photoEntryNames().filter(e=>photoMap.has(photoKey(e.type,e.name)));
+ const counts={attractions:0,fairies:0,gijzen:0};
+ entries.forEach(e=>{if(e.type==='attraction')counts.attractions++;else if(e.type==='fairy')counts.fairies++;else counts.gijzen++;});
+ const totalPossible={attractions:items.length,fairies:SPROOKJES.length,gijzen:GIJZEN.length};
+ const h=document.createElement('h2');h.textContent="📸 Mijn Efteling-foto's";list.appendChild(h);
+ const summary=document.createElement('div');summary.className='photo-summary';
+ summary.innerHTML='<strong>'+entries.length+'</strong> foto\'s opgeslagen · 🎢 '+counts.attractions+'/'+totalPossible.attractions+' attracties · 🧚 '+counts.fairies+'/'+totalPossible.fairies+' sprookjes · 🗑️ '+counts.gijzen+'/'+totalPossible.gijzen+' Gijzen';
+ list.appendChild(summary);
+ if(!entries.length){const empty=document.createElement('div');empty.className='empty-card';empty.innerHTML="<strong>Nog geen foto's</strong><br>Open een attractie, sprookje of Holle Bolle Gijs en maak je eerste foto.";list.appendChild(empty);return;}
+ const groups=PARK_RIJK_ORDER;
+ for(const rijk of groups){
+  const groupEntries=entries.filter(e=>entryRealm(e)===rijk).sort((a,b)=>a.name.localeCompare(b.name,'nl')); if(!groupEntries.length) continue;
+  const gh=document.createElement('h3');gh.textContent=rijk;list.appendChild(gh);
+  const grid=document.createElement('div');grid.className='photo-grid';
+  for(const e of groupEntries){
+   const card=document.createElement('div');
+   const tCls=entryThemeClass(e);
+   card.className='photo-gallery-card photo-theme '+tCls;
+   const v=photoMap.get(photoKey(e.type,e.name));
+   const img=document.createElement('img');img.src=URL.createObjectURL(v.blob);img.alt='Foto van '+e.name;
+   const badge=document.createElement('div');badge.className='photo-frame-badge';badge.textContent=e.type==='gijs'?'🗑️ Gijs':(e.type==='fairy'?'🧚 Sprookje':'🎢 Attractie');
+   const name=document.createElement('div');name.className='photo-gallery-name';name.textContent=e.name;
+   const themeLbl=document.createElement('div');themeLbl.className='photo-gallery-theme-label';themeLbl.textContent=entryThemeLabel(e);
+   card.append(img,badge,name,themeLbl);
+   card.onclick=()=>{if(e.type==='attraction'){setMode('day');search.value=e.name;render();}else{setMode('challenges');}};
+   grid.appendChild(card);
+  }
+  list.appendChild(grid);
+ }
+}
+
+function themeClass(name){
+ const n=norm(name);
+ const map={
+  'dansemacabre':'theme-danse','droomvlucht':'theme-droom','baron1898':'theme-baron','fatamorgana':'theme-fata','symbolica':'theme-symbolica','carnavalfestival':'theme-carnaval','python':'theme-python','devliegendehollander':'theme-vhollander','jorisendedraak':'theme-joris','vogelrok':'theme-vogel','maxmoritz':'theme-moritz','pirana':'theme-pirana','villavolta':'theme-villavolta','hetvolkvanlaaf':'theme-laaf','stoomtrein':'theme-stoom','deoudetufferbaan':'theme-tuffer','antonpieckplein':'theme-pieck','sprookjesbos':'theme-sprookjes','hollebollegijs':'theme-gijs'};
+ return map[n]||('theme-'+(n.includes('stoom')?'stoom':n.includes('sprook')?'sprookjes':n.includes('gijs')?'gijs':'generic'));
+}
+function themeLabel(name){
+ const labels={'Danse Macabre':'Gotische nacht','Droomvlucht':'Elfjes & sterren','Baron 1898':'De mijn','Fata Morgana':'Oosterse nacht','Symbolica':'Paleis der Fantasie','Carnaval Festival':'Feest der wereld','Python':'Jungle & slangen','De Vliegende Hollander':'Storm op zee','Joris en de Draak':'Vuur & draken','Vogel Rok':'Nachtelijke vlucht','Max & Moritz':'Duitse kermis','Piraña':'Tropisch water','Villa Volta':'Vervloekte villa','Het Volk van Laaf':'Laafse wereld','Stoomtrein':'Stoom & nostalgie','De Oude Tufferbaan':'Oldtimers','Anton Pieckplein':'Anton Pieck','Sprookjesbos':'Sprookjeswereld','Holle Bolle Gijs':'Papier hier!'};return labels[name]||'Efteling';
+}
+function buildRow(x){
+ const row=document.createElement('div');row.className='row theme-attraction '+themeClass(x.name);row.dataset.theme=themeLabel(x.name);
+ const star=document.createElement('button');
+ star.className='star'+(favSet.has(x.name)?' on':'');
+ star.textContent=favSet.has(x.name)?'★':'☆'; star.title='Favoriet';
+ star.onclick=e=>{e.stopPropagation(); if(favSet.has(x.name))favSet.delete(x.name);else favSet.add(x.name);saveFavs();render()};
+ row.appendChild(star);
+ const nameWrap=document.createElement('div');nameWrap.className='name-wrap';
+ const name=document.createElement('div');name.className='name';name.textContent=x.name;
+ nameWrap.appendChild(name);
+ const info=ATTRACTION_INFO[x.name];
+ if(info){const hint=document.createElement('span');hint.className='click-hint';hint.textContent='ⓘ';name.appendChild(hint)}
+ if(mode==='day'){const badgeHtml=waitBadge(x.name);if(badgeHtml){const b=document.createElement('div');b.innerHTML=badgeHtml;nameWrap.appendChild(b.firstChild)}}
+ row.appendChild(nameWrap);
+ if(mode==='day'){
+  const d=dayData(day.value);const counter=document.createElement('div');counter.className='counter';
+  const minus=document.createElement('button');minus.textContent='−';
+  const num=document.createElement('div');num.className='count';num.textContent=d[x.name]||0;
+  const plus=document.createElement('button');plus.textContent='+';
+  minus.onclick=()=>{
+   if((d[x.name]||0)>0){
+    if(!confirm('Laatste rit van "'+x.name+'" verwijderen? Het tijdstip en de gelogde wachttijd van deze rit worden dan ook verwijderd.')) return;
+    d[x.name]=(d[x.name]||0)-1;removeRideLog(day.value,x.name);save();render();
+   }
+  };
+  plus.onclick=()=>{d[x.name]=(d[x.name]||0)+1;addRideLog(day.value,x.name);save();render()};
+  counter.append(minus,num,plus);row.appendChild(counter);
+ }else{
+  const t=document.createElement('div');t.className='rowtotal';t.textContent=overviewCount(x.name);
+  row.appendChild(t);
+  if(overviewCount(x.name)>0){
+   const logBtn=document.createElement('button');logBtn.className='star';logBtn.style.fontSize='16px';logBtn.title='Bekijk tijdstippen & wachttijden';logBtn.textContent='📜';
+   logBtn.onclick=e=>{e.stopPropagation();toggleRideLogPanel(row,x);};
+   row.appendChild(logBtn);
+  }
+ }
+ if(info){
+  row.style.cursor='pointer';
+  row.onclick=()=>toggleAttractionInfo(row,x);
+ }
+ return row;
+}
+function toggleAttractionInfo(row,x){
+ const existing=row.nextElementSibling;
+ if(existing && existing.classList.contains('info-panel')){existing.remove();return}
+ const panel=document.createElement('div');panel.className='info-panel';
+ const i=ATTRACTION_INFO[x.name];
+ panel.innerHTML='<div class="info-title">'+x.name+' — geschiedenis & weetjes</div>'+
+ '<div>'+i.history+'</div><div class="info-facts"><span class="info-chip">📅 '+i.year+'</span><span class="info-chip">🎢 '+i.type+'</span></div>'+
+ '<div><strong>💡 Wist je dat?</strong> '+i.tip+'</div>';
+ addPhotoBox(panel,'attraction',x.name);
+ if(x.name==='Sprookjesbos') panel.appendChild(buildFairyChallenge());
+ if(x.name==='Holle Bolle Gijs') panel.appendChild(buildGijsChallenge());
+ row.parentNode.insertBefore(panel,row.nextSibling);
+}
+function allRideLogsFor(name){
+ const out=[];
+ for(const d of VALID_DAYS){
+  const arr=Array.isArray(rideLog[d])?rideLog[d]:[];
+  arr.filter(e=>e.name===name).forEach(e=>out.push(Object.assign({},e,{day:d})));
+ }
+ out.sort((a,b)=>new Date(a.at)-new Date(b.at));
+ return out;
+}
+function fmtWait(w){return (w===null||w===undefined)?'onbekend':(w+' min');}
+function fmtDayShort(iso){
+ const opt=[...day.options].find(o=>o.value===iso);
+ return opt?opt.text.split(' ')[0]+' '+opt.text.split(' ')[1]:iso;
+}
+function toggleRideLogPanel(row,x){
+ const existing=row.nextElementSibling;
+ if(existing && existing.classList.contains('ridelog-panel')){existing.remove();return}
+ const logs=allRideLogsFor(x.name);
+ const panel=document.createElement('div');panel.className='ridelog-panel info-panel';
+ const rowsHtml=logs.map(e=>{
+  const dt=new Date(e.at);
+  const timeStr=dt.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+  return '<div class="ridelog-row"><span>'+fmtDayShort(e.day)+' · '+timeStr+'</span><span>⏱ '+fmtWait(e.wait)+'</span></div>';
+ }).join('');
+ panel.innerHTML='<div class="info-title">📜 Ritjes van '+x.name+' ('+logs.length+')</div>'+
+  (logs.length
+   ? '<div class="ridelog-list">'+rowsHtml+'</div>'
+   : '<div class="food-note">Voor deze ritten is geen tijdstip/wachttijd gelogd (mogelijk toegevoegd vóór deze functie beschikbaar was).</div>');
+ row.parentNode.insertBefore(panel,row.nextSibling);
+}
+function buildFairyChallenge(){
+ const wrap=document.createElement('div');wrap.className='tale-list';
+ const done=SPROOKJES.filter(([n])=>fairyDone[n]).length;
+ wrap.innerHTML='<div class="info-title">🧚 Sprookjesbos-challenge: '+done+' / '+SPROOKJES.length+' sprookjes bezocht</div>'+
+ '<div class="progress-track tale-progress"><div class="progress-fill" style="width:'+(done/SPROOKJES.length*100)+'%"></div></div>'+
+ '<div class="food-note">Open ieder sprookje voor de korte uitleg en vink het af zodra je het tijdens je bezoek hebt gezien.</div>';
+ SPROOKJES.forEach(([n,desc])=>{
+  const d=document.createElement('details');d.className='tale-details'+(fairyDone[n]?' tale-done':'');
+  const sum=document.createElement('summary');sum.textContent=n;
+  const label=document.createElement('label');label.className='tale-check';label.innerHTML='Gezien <input type="checkbox" '+(fairyDone[n]?'checked':'')+'>';
+  label.querySelector('input').onclick=e=>e.stopPropagation();
+  label.querySelector('input').onchange=e=>{fairyDone[n]=e.target.checked;saveFairy();render()};
+  sum.appendChild(label);d.appendChild(sum);
+  const body=document.createElement('div');body.className='tale-body';body.innerHTML='<div>'+desc+'</div>';
+  addPhotoBox(body,'fairy',n);
+  d.appendChild(body);wrap.appendChild(d);
+ });
+ return wrap;
+}
+
+function currentDayStats(){
+ const d=dayData(day.value); const rides=Object.values(d).reduce((a,b)=>a+b,0); const visited=Object.values(d).filter(v=>v>0).length;
+ return {rides,visited};
+}
+function renderHeaderStats(){
+ const {rides,visited}=currentDayStats();
+ const allPhotos=getAllPhotoKeys().then(keys=>{
+  const attract=items.filter(x=>keys.has(photoKey('attraction',x.name))).length;
+  const stat=document.getElementById('appStats'); if(!stat)return;
+  const xp=calculateXP(attract);
+  stat.innerHTML='<div class="stat-pill"><strong>'+visited+'</strong>bezocht</div><div class="stat-pill"><strong>'+rides+'</strong>ritjes</div><div class="stat-pill"><strong>'+attract+'</strong>foto\'s</div><div class="stat-pill"><strong>'+xp+'</strong>XP</div>';
+  renderRankLine(xp);
+ }).catch(()=>{});
+}
+function calculateXP(photoCount){
+ const rides=grandTotal();
+ const fairy=SPROOKJES.filter(([n])=>localStorage.getItem('mijn-efteling-sprookjes-v1') && JSON.parse(localStorage.getItem('mijn-efteling-sprookjes-v1')||'{}')[n]).length;
+ const g=gijsDoneCount();
+ return rides*10+photoCount*10+fairy*15+g*15;
+}
+const RANKS=[
+ {min:0,name:'Beginneling',icon:'🥚'},
+ {min:150,name:'Ontdekker',icon:'🎈'},
+ {min:400,name:'Avonturier',icon:'🎠'},
+ {min:800,name:'Kenner',icon:'🏰'},
+ {min:1500,name:'Sprookjesheld',icon:'🐉'},
+ {min:2500,name:'Efteling-legende',icon:'👑'}
+];
+function getRank(xp){
+ let idx=0;
+ for(let i=0;i<RANKS.length;i++){ if(xp>=RANKS[i].min) idx=i; }
+ const current=RANKS[idx],next=RANKS[idx+1]||null;
+ return {current,next,idx};
+}
+function renderRankLine(xp){
+ const el=document.getElementById('rankLine'); if(!el) return;
+ const {current,next}=getRank(xp);
+ let pct=100,nextTxt='Hoogste rank behaald!';
+ if(next){
+  pct=((xp-current.min)/(next.min-current.min))*100;
+  nextTxt=(next.min-xp)+' XP tot '+next.icon+' '+next.name;
+ }
+ el.innerHTML='<div class="rank-icon">'+current.icon+'</div><div class="rank-info">'+
+  '<div class="rank-name">'+current.name+' · '+xp+' XP</div>'+
+  '<div class="rank-progress-track"><div class="rank-progress-fill" style="width:'+Math.min(100,pct)+'%"></div></div>'+
+  '<div class="rank-next">'+nextTxt+'</div></div>';
+}
+function renderAdventureCard(){
+ const el=document.getElementById('adventureCard'); if(!el)return;
+ const {rides,visited}=currentDayStats();
+ el.innerHTML='<div class="adventure-title">✨ Ons Efteling-avontuur</div><div class="adventure-sub">Vandaag · '+day.options[day.selectedIndex].text+'</div><div class="today-grid"><div class="today-stat"><b>'+visited+'</b><span>attracties bezocht</span></div><div class="today-stat"><b>'+rides+'</b><span>ritjes</span></div><div class="today-stat"><b>'+grandTotal()+'</b><span>ritjes totaal</span></div></div>';
+}
+function insertAdventureCard(){
+ const old=document.getElementById('adventureCard'); if(old)old.remove();
+ if(mode!=='day')return;
+ const card=document.createElement('div');card.id='adventureCard';card.className='adventure-card';
+ list.parentNode.insertBefore(card,list);renderAdventureCard();
+}
+
+// ---- Render: Per dag / Totaaloverzicht ----
+function renderCounter(){
+ const q=search.value.toLowerCase().trim(),mode_=sort.value;
+ let filtered=items.filter(x=>x.name.toLowerCase().includes(q));
+ const d=mode==='day'?dayData(day.value):null;
+ const getCount=x=>mode==='day'?(d[x.name]||0):overviewCount(x.name);
+
+ if(mode_==='desc') filtered.sort((a,b)=>getCount(b)-getCount(a)||a.name.localeCompare(b.name,'nl'));
+ else if(mode_==='asc') filtered.sort((a,b)=>getCount(a)-getCount(b)||a.name.localeCompare(b.name,'nl'));
+ else if(mode_==='waitAsc') filtered.sort((a,b)=>waitCompare(a,b,'asc'));
+ else if(mode_==='waitDesc') filtered.sort((a,b)=>waitCompare(a,b,'desc'));
+ else filtered.sort((a,b)=>a.category.localeCompare(b.category,'nl')||a.name.localeCompare(b.name,'nl'));
+
+ const favs=mode_==='favorites'?filtered.filter(x=>favSet.has(x.name)):[];
+ const rest=mode_==='favorites'?filtered.filter(x=>!favSet.has(x.name)):filtered;
+
+ list.innerHTML='';
+ if(!filtered.length){list.innerHTML='<div class="empty">Geen onderdeel gevonden.</div>';}
+ else{
+  if(favs.length){
+   const h=document.createElement('h2');h.textContent='⭐ Favorieten';list.appendChild(h);
+   favs.forEach(x=>list.appendChild(buildRow(x)));
+  }
+  let cat='';
+  for(const x of rest){
+   if((mode_==='alpha'||mode_==='favorites')&&x.category!==cat){
+    cat=x.category;
+    const h=document.createElement('h2');
+    const label=document.createElement('span');label.textContent=cat;
+    const catItems=items.filter(i=>i.category===cat);
+    const subtotal=catItems.reduce((s,i)=>s+getCount(i),0);
+    const sub=document.createElement('span');sub.className='subtotal';sub.textContent=subtotal;
+    h.appendChild(label);h.appendChild(sub);
+    list.appendChild(h);
+   }
+   list.appendChild(buildRow(x));
+  }
+ }
+ if(mode==='day'){
+  const dayTotal=Object.values(d).reduce((a,b)=>a+b,0);
+  total.innerHTML='<span class="gold">'+dayTotal+'</span> vandaag · '+grandTotal()+' totaal (5 dagen)';
+ }else{
+  total.innerHTML='<span class="gold">'+grandTotal()+'</span> bezoeken over 5 dagen';
+ }
+}
+
+const RESTAURANT_URLS={
+"Restaurant Kashba":"https://www.efteling.com/nl/park/restaurants/kashba",
+"Toko Pagode":"https://www.efteling.com/nl/park/restaurants/toko-pagode",
+"Polles Keuken":"https://www.efteling.com/nl/park/restaurants/polles-keuken",
+"Het Witte Paard":"https://www.efteling.com/nl/park/restaurants/het-witte-paard",
+"In de Gelaarsde Kat":"https://www.efteling.com/nl/park/restaurants/de-gelaarsde-kat",
+"Frau Boltes Küche":"https://www.efteling.com/nl/park/restaurants/frau-boltes-kuche",
+"Fabula Wereldkeuken":"https://www.efteling.com/nl/park/restaurants/fabula",
+"Pinokkio's pizza & pasta restaurant":"https://www.efteling.com/nl/park/restaurants/pinokkios-restaurant",
+"Station de Oost":"https://www.efteling.com/nl/park/restaurants/station-de-oost",
+"Kleyne Klaroen":"https://www.efteling.com/nl/park/restaurants/kleyne-klaroen"
+};
+// ---- Render: Eten & Drinken ----
+function renderEten(){
+const q=search.value.toLowerCase().trim();
+ // Actuele menukaart-informatie die online door Efteling wordt gepubliceerd.
+ const pin=Object.values(RESTAURANTS).flat().find(r=>r.name==="Pinokkio's pizza & pasta restaurant");
+ if(pin) pin.menu=["Pizza Margherita — €16,50","Pizza Pepperoni — €17,50","Pizza Napoletana — €17,50","Pizza Pollo — €18,50","Pizza Pinokkio's — €18,50","Pizza Surf & Turf — €18,50","Linguini Bolognese — €12,00","Linguini Carbonara — €12,00","Linguini Carnaval Festival — €12,00","Lasagna — €12,00","Pasta Diavola — €12,00","Tartufo Burrata — €12,00","Menu di Pinokkio (3 gangen) — €37,00","Bambini (3 gangen) — €20,00"]; 
+ const toko=Object.values(RESTAURANTS).flat().find(r=>r.name==="Toko Pagode");
+ if(toko) toko.menu=["6 mini loempia's — €5,50","10 mini loempia's — €8,75","Kara-age met sesammayo — €7,50","Street food bites plate — €12,50","Spicy avocado onigiri — €6,75","Surimi onigiri — €6,75","Chicken teriyaki onigiri — €6,75","Chicken gyoza — €7,50","Vegetable gyoza — €7,50","Chicken bao bun — €7,50","Pork belly bao bun — €8,50","Vegetarian steak bao bun — €8,50","Ice Smash Bao Bun — €6,50","Boba tea — €5,95","Koffie vanaf €3,15","Thee — €2,95","Frisdrank — €4,05"]; 
+ const smul=Object.values(RESTAURANTS).flat().find(r=>r.name==="De Smulpaap");
+ if(smul) smul.menu=["Loaded fries Dutch style — €7,95 (runderstoof, Amsterdamse uitjes, rode ui, pepermayo)","Loaded fries Spanish style — €7,95 (chorizo, gegrilde paprika, manchego, aioli)","Loaded fries Greek style — €7,95 (geroosterde kip, feta, rode ui, tzatziki)","Loaded fries Mexican style — €7,95 (plantaardig: chili sin carne, jalapeño, guacamole, zure room, kaassaus)","Oerfriet met schil — assortiment wisselt","Zoete aardappelwedges — assortiment wisselt","Loaded Snack — assortiment wisselt"];
+ const q2=q;
+ list.innerHTML='';
+ let any=false;
+
+ const intro=document.createElement('div');
+ intro.className='food-card';
+ intro.innerHTML='<div class="food-name">🍽️ Mijn Efteling – eetgids</div>'+
+  '<div class="food-desc">Van een snelle friet tot een uitgebreide maaltijd: hieronder vind je per locatie wat je er kunt verwachten, voor wie het vooral geschikt is en mijn korte beoordeling. Gebruik de tips om tijdens je parkdag sneller te kiezen.</div>'+
+  '<div class="food-meta"><span class="food-chip">🍟 Snel eten</span><span class="food-chip">🍕 Gezinnen</span><span class="food-chip">🥞 Pannenkoeken</span><span class="food-chip">🏆 Aanraders</span><span class="food-chip">🏕️ Loonsche Land</span></div>';
+ if(!q) list.appendChild(intro);
+
+ for(const rijk of RIJK_ORDER){
+  const opts=(RESTAURANTS[rijk]||[]).filter(r=>{
+   const hay=[r.name,r.desc,r.tag,r.review,r.recommend,r.best,r.location,...r.menu].join(' ').toLowerCase();
+   return hay.includes(q);
+  });
+  if(!opts.length) continue;
+  any=true;
+  const h=document.createElement('h2');h.textContent=rijk;list.appendChild(h);
+
+  for(const r of opts){
+   const card=document.createElement('div');card.className='food-card';
+   const detailed=MENU_DATA[r.name];
+   const menuRows=detailed ? '<div class="menu-table"><div class="menu-head"><span>Categorie</span><span>Gerecht</span><span>Prijs</span><span>Info</span></div>'+detailed.map(m=>'<div class="menu-row"><span class="menu-cat">'+m[0]+'</span><span><strong>'+m[1]+'</strong>'+(m[4]?'<small>'+m[4]+'</small>':'')+'</span><span class="menu-price">'+m[2]+'</span><span class="menu-diet">'+(m[3]||'')+'</span></div>').join('')+'</div>' : r.menu.map(m=>'<div class="menu-item"><span>'+m+'</span></div>').join('');
+   card.innerHTML=
+    '<div class="food-top"><div><div class="food-name">'+r.name+'</div><div class="food-tag">'+r.tag+'</div></div></div>'+
+    '<div class="food-desc">'+r.desc+'</div>'+
+    '<div class="food-meta"><span class="food-chip">'+r.price+'</span><span class="food-chip">'+r.location+'</span><span class="food-chip">'+r.reservation+'</span></div>'+
+    '<div class="food-review"><div class="food-recommend">'+r.recommend+'</div>'+r.review+'</div>'+
+    '<div class="food-section"><div class="food-section-title">Vooral geschikt voor</div><div class="food-desc">'+r.best+'</div></div>'+
+    '<details><summary>Menukaart / assortiment</summary><div class="menu-list">'+menuRows+(detailed?'':'<div class="menu-disclaimer">Geen volledige actuele prijzen beschikbaar; de Efteling kan het assortiment en prijzen wijzigen.</div>')+'</div></details>'+(RESTAURANT_URLS[r.name]?'<div class="food-source">🔗 <a href="'+RESTAURANT_URLS[r.name]+'" target="_blank" rel="noopener">Actuele informatie bij Efteling</a></div>':'');
+   list.appendChild(card);
+  }
+ }
+ if(!any){
+  list.innerHTML='<div class="empty">Geen eetgelegenheid gevonden.</div>';
+ }else{
+  const note=document.createElement('div');note.className='food-note';
+  note.textContent='De gids bevat actuele locaties en praktische aanbevelingen, maar gerechten, seizoensspecials, prijzen en openingstijden kunnen wijzigen. Controleer voor je bezoek de officiële Efteling-app/site.';
+  list.appendChild(note);
+ }
+ total.innerHTML='<span class="gold">'+Object.values(RESTAURANTS).flat().length+'</span> eetgelegenheden & tips';
+}
+
+// ---- Challenges ----
+// Attracties die voor deze challenges meetellen. De classificatie volgt de actuele Efteling-attractielijst.
+const DARKRIDE_CHALLENGE=[
+  "Droomvlucht","Fata Morgana","Symbolica","Carnaval Festival","Danse Macabre"
+];
+const COASTER_CHALLENGE=[
+  "Baron 1898","Joris en de Draak","Python","De Vliegende Hollander","Max & Moritz","Vogel Rok"
+];
+function twoTimesDayProgress(names){
+ let best={done:0,day:null};
+ for(const iso of VALID_DAYS){
+  const dd=data[iso]||{};
+  const done=names.filter(n=>(dd[n]||0)>=2).length;
+  if(done>best.done) best={done,day:iso};
+ }
+ return best;
+}
+function challenge2xCard(title,icon,names){
+ const best=twoTimesDayProgress(names);
+ const complete=best.done===names.length;
+ const pct=names.length?best.done/names.length*100:0;
+ const rows=names.map(n=>{
+  const counts=VALID_DAYS.map(d=>(data[d]||{})[n]||0);
+  const max=Math.max(...counts);
+  return '<div class="challenge-attraction-row"><span>'+n+'</span><span class="challenge-count">'+max+'x</span></div>';
+ }).join('');
+ const el=document.createElement('div');
+ el.innerHTML=challengeCard(icon+' '+title,'Doe iedere '+(names.length===1?'attractie':'attractie')+' op dezelfde dag minimaal 2 keer.',pct,complete,
+   '<div class="progress-label">'+best.done+' / '+names.length+' attracties 2× gehaald'+(best.day?' · beste dag: '+dayLabel(best.day):'')+'</div>'+
+   '<details class="challenge-details"><summary>Bekijk attracties</summary><div class="challenge-attraction-list">'+rows+'</div></details>');
+ return el.firstChild;
+}
+const MILESTONES=[10,25,50,75,100];
+function rijkItems(rijk){return items.filter(x=>x.category===rijk)}
+function rijkProgress(rijk){
+ const list=rijkItems(rijk);
+ const done=list.filter(x=>overviewCount(x.name)>0).length;
+ return {done,totalCount:list.length};
+}
+function bestDayRijkCount(){
+ let best=0,bestDay=null;
+ for(const d of VALID_DAYS){
+  const dd=data[d]||{};
+  const rijken=new Set(items.filter(x=>(dd[x.name]||0)>0).map(x=>x.category));
+  if(rijken.size>best){best=rijken.size;bestDay=d;}
+ }
+ return {best,bestDay};
+}
+function dayLabel(iso){
+ const opt=[...day.options].find(o=>o.value===iso);
+ return opt?opt.text:iso;
+}
+function progressBar(pct){
+ return '<div class="progress-track"><div class="progress-fill" style="width:'+Math.min(100,pct)+'%"></div></div>';
+}
+function challengeCard(title,desc,pct,badgeDone,extraHtml){
+ return '<div class="challenge-card'+(badgeDone?' done':'')+'">'+
+  '<div class="challenge-top"><div class="challenge-title">'+title+'</div>'+
+  '<div class="challenge-badge">'+(badgeDone?'🏅':'⬜')+'</div></div>'+
+  '<div class="challenge-desc">'+desc+'</div>'+
+  (extraHtml||'')+
+  progressBar(pct)+
+  '</div>';
+}
+async function renderChallenges(){
+ list.innerHTML='';
+ let doneCount=0,totalCount=0;
+
+ // Rijk-badges
+ const h1=document.createElement('h2');h1.textContent='🏰 Rijk-badges';list.appendChild(h1);
+ for(const rijk of PARK_RIJK_ORDER){
+  const {done,totalCount:tc}=rijkProgress(rijk);
+  const complete=tc>0&&done===tc;
+  totalCount++; if(complete) doneCount++;
+  const div=document.createElement('div');
+  div.innerHTML=challengeCard(rijk,'Bezoek elke attractie in '+rijk+' minstens 1x.',tc?done/tc*100:0,complete,
+   '<div class="progress-label">'+done+' / '+tc+' attracties</div>');
+  list.appendChild(div.firstChild);
+ }
+
+ // Sprookjesbos-challenge
+ const sh=document.createElement('h2');sh.textContent='🧚 Sprookjesbos-challenge';list.appendChild(sh);
+ const fairyDoneCount=SPROOKJES.filter(([n])=>fairyDone[n]).length;
+ const fairyComplete=fairyDoneCount===SPROOKJES.length;
+ totalCount++; if(fairyComplete) doneCount++;
+ const fairyDiv=document.createElement('div');
+ fairyDiv.innerHTML=challengeCard('Vind alle '+SPROOKJES.length+' sprookjes','Bezoek elk sprookje in het Sprookjesbos en vink het af zodra je het hebt gezien.',fairyDoneCount/SPROOKJES.length*100,fairyComplete,'<div class="progress-label">'+fairyDoneCount+' / '+SPROOKJES.length+' sprookjes</div>');
+ const fairyCard=fairyDiv.firstChild;
+ const fairyDetails=document.createElement('details');fairyDetails.className='challenge-details';
+ const fairySummary=document.createElement('summary');fairySummary.textContent='Bekijk alle sprookjes en vink ze af';fairyDetails.appendChild(fairySummary);
+ const fairyList=document.createElement('div');fairyList.className='tale-list';
+ SPROOKJES.forEach(([n,desc])=>{const d=document.createElement('details');d.className='tale-details'+(fairyDone[n]?' tale-done':'');const sum=document.createElement('summary');sum.textContent=n;const label=document.createElement('label');label.className='tale-check';label.innerHTML='Gezien <input type="checkbox" '+(fairyDone[n]?'checked':'')+'>';label.querySelector('input').onclick=e=>e.stopPropagation();label.querySelector('input').onchange=e=>{fairyDone[n]=e.target.checked;saveFairy();render();};sum.appendChild(label);d.appendChild(sum);const body=document.createElement('div');body.className='tale-body';body.innerHTML='<div>'+desc+'</div>';d.appendChild(body);fairyList.appendChild(d);});
+ fairyDetails.appendChild(fairyList);fairyCard.appendChild(fairyDetails);list.appendChild(fairyCard);
+
+ // Holle Bolle Gijs challenge
+ const gh=document.createElement('h2');gh.textContent='🗑️ Holle Bolle Gijs';list.appendChild(gh);
+ const gd=gijsDoneCount(); const gc=gd===GIJZEN.length; totalCount++; if(gc) doneCount++;
+ const gdiv=document.createElement('div');
+ gdiv.innerHTML=challengeCard('Voer alle 11 Holle Bolle Gijzen','Vind iedere Gijs in het park en voer hem minstens één papiertje.',gd/GIJZEN.length*100,gc,'<div class="progress-label">'+gd+' / '+GIJZEN.length+' Gijzen gevoerd</div>');
+ const gcard=gdiv.firstChild; const gdetails=document.createElement('details');gdetails.className='challenge-details';
+ const gs=document.createElement('summary');gs.textContent='Bekijk alle Gijzen en vink ze af';gdetails.appendChild(gs);gdetails.appendChild(buildGijsList());gcard.appendChild(gdetails);list.appendChild(gcard);
+
+ // Foto-challenge alle attracties
+ const hp=document.createElement('h2');hp.textContent='📸 Foto-challenges';list.appendChild(hp);
+ const photoNames=items.map(x=>x.name);
+ const pdiv=document.createElement('div');
+ pdiv.innerHTML=challengeCard('Maak een foto van alle attracties','Maak bij iedere attractie een eigen foto en verzamel ze allemaal in Mijn Foto’s.',0,false,'<div class="progress-label">Foto-overzicht laden…</div>');
+ const pcard=pdiv.firstChild; list.appendChild(pcard);
+ getAllPhotoKeys().then(keys=>{
+  const done=photoNames.filter(n=>keys.has(photoKey('attraction',n))).length;
+  const complete=done===photoNames.length;
+  pcard.classList.toggle('done',complete);
+  pcard.querySelector('.challenge-badge').textContent=complete?'🏅':'⬜';
+  pcard.querySelector('.progress-label').textContent=done+' / '+photoNames.length+' attracties gefotografeerd';
+  pcard.querySelector('.progress-fill').style.width=(photoNames.length?done/photoNames.length*100:0)+'%';
+ }).catch(()=>{});
+ totalCount++;
+
+ // 2x op één dag challenges
+ const h2x=document.createElement('h2');h2x.textContent='🔥 2× op één dag';list.appendChild(h2x);
+ const darkCard=challenge2xCard('Alle darkrides 2×','🌑',DARKRIDE_CHALLENGE);
+ list.appendChild(darkCard); totalCount++; if(darkCard.classList.contains('done')) doneCount++;
+ const coasterCard=challenge2xCard('Alle achtbanen 2×','🎢',COASTER_CHALLENGE);
+ list.appendChild(coasterCard); totalCount++; if(coasterCard.classList.contains('done')) doneCount++;
+
+ // Mijlpalen
+ const h2_=document.createElement('h2');h2_.textContent='🎯 Mijlpalen';list.appendChild(h2_);
+ const gt=grandTotal();
+ const nextGoal=MILESTONES.find(m=>gt<m)||MILESTONES[MILESTONES.length-1];
+ const prevGoal=MILESTONES.filter(m=>m<=gt).pop()||0;
+ const milestoneComplete=gt>=MILESTONES[MILESTONES.length-1];
+ totalCount++; if(milestoneComplete) doneCount++;
+ const chips=MILESTONES.map(m=>'<span class="milestone-chip'+(gt>=m?' on':'')+'">'+m+'</span>').join('');
+ const pct=milestoneComplete?100:((gt-prevGoal)/(nextGoal-prevGoal||1))*100;
+ const mdiv=document.createElement('div');
+ mdiv.innerHTML=challengeCard('Ritten-mijlpalen','Verzamel zoveel mogelijk ritjes over de hele 5 dagen.',pct,milestoneComplete,
+  '<div class="milestone-row">'+chips+'</div><div class="progress-label">'+gt+' ritjes'+(milestoneComplete?'':' · nog '+(nextGoal-gt)+' tot '+nextGoal)+'</div>');
+ list.appendChild(mdiv.firstChild);
+
+ // Dagdoel: 3 rijken op één dag
+ const h3=document.createElement('h2');h3.textContent='📅 Dagdoel';list.appendChild(h3);
+ const {best,bestDay}=bestDayRijkCount();
+ const dayGoalDone=best>=3;
+ totalCount++; if(dayGoalDone) doneCount++;
+ const ddiv=document.createElement('div');
+ ddiv.innerHTML=challengeCard('Rijken-ontdekker','Bezoek attracties in minstens 3 verschillende rijken op één en dezelfde dag.',best/3*100,dayGoalDone,
+  '<div class="progress-label">'+(dayGoalDone?'Gelukt op '+dayLabel(bestDay):'Beste dag tot nu toe: '+best+' van de 3 rijken')+'</div>');
+ list.appendChild(ddiv.firstChild);
+
+ // Favorieten-challenge
+ const h4=document.createElement('h2');h4.textContent='⭐ Favorieten-challenge';list.appendChild(h4);
+ const favs=[...favSet];
+ const fdiv=document.createElement('div');
+ if(!favs.length){
+  fdiv.innerHTML='<div class="challenge-card"><div class="challenge-top"><div class="challenge-title">Rijd al je favorieten</div><div class="challenge-badge">⬜</div></div>'+
+   '<div class="challenge-desc">Markeer eerst attracties met het ⭐ sterretje in de "Per dag"-tab om deze challenge te starten.</div></div>';
+ }else{
+  const favDone=favs.filter(n=>overviewCount(n)>=5).length;
+  const complete=favDone===favs.length;
+  totalCount++; if(complete) doneCount++;
+  fdiv.innerHTML=challengeCard('Rijd al je favorieten 5×','Rijd elke attractie die je als favoriet hebt gemarkeerd minimaal 5 keer.',favDone/favs.length*100,complete,
+   '<div class="progress-label">'+favDone+' / '+favs.length+' favorieten 5× gehaald</div>');
+ }
+ list.appendChild(fdiv.firstChild);
+
+ // Rank-ladder
+ const rh=document.createElement('h2');rh.textContent='🎖️ Jouw rank';list.appendChild(rh);
+ const photoKeysForRank=await getAllPhotoKeys();
+ const attractForRank=items.filter(x=>photoKeysForRank.has(photoKey('attraction',x.name))).length;
+ const xpNow=calculateXP(attractForRank);
+ const {current:curRank}=getRank(xpNow);
+ const ladder=document.createElement('div');ladder.className='rank-ladder';
+ ladder.innerHTML=RANKS.map(r=>
+  '<div class="rank-ladder-tile'+(r.name===curRank.name?' current':(xpNow>=r.min?' reached':''))+'">'+
+  '<div class="rank-ladder-icon">'+r.icon+'</div><div class="rank-ladder-name">'+r.name+'</div><div class="rank-ladder-min">'+r.min+' XP</div></div>'
+ ).join('');
+ list.appendChild(ladder);
+
+ // Persoonlijke badges / XP
+ const bh=document.createElement('h2');bh.textContent='🏆 Jouw Efteling-badges';list.appendChild(bh);
+ const bgrid=document.createElement('div');bgrid.className='badge-grid';
+ const photoKeys=await getAllPhotoKeys();
+ const badgeDefs=[
+  ['🧚','Sprookjesverteller','Alle '+SPROOKJES.length+' sprookjes bezocht',fairyComplete,150],
+  ['🗑️','Gijs-voeder','Alle 11 Gijzen gevoerd',gc,100],
+  ['📸','Efteling-fotograaf','Elke attractie gefotografeerd',items.every(x=>photoKeys.has(photoKey('attraction',x.name))),150],
+  ['🎢','Achtbaanfreak','Alle achtbanen 2× op één dag',coasterCard.classList.contains('done'),100],
+  ['🌑','Darkrider','Alle darkrides 2× op één dag',darkCard.classList.contains('done'),100],
+  ['⭐','Favorietenkenner','Al je favorieten 5× gereden',favs.length>0 && favs.every(n=>overviewCount(n)>=5),75]
+ ];
+ badgeDefs.forEach(b=>{const d=document.createElement('div');d.className='badge-tile '+(b[3]?'':'locked');d.innerHTML='<span class="badge-icon">'+b[0]+'</span><div class="badge-name">'+b[1]+'</div><div class="badge-desc">'+b[2]+'</div><div class="badge-xp">'+(b[3]?'✓ Behaald':'🔒 Nog te behalen')+' · '+b[4]+' XP</div>';bgrid.appendChild(d);});
+ list.appendChild(bgrid);
+ total.innerHTML='<span class="gold">'+doneCount+'</span> / '+totalCount+' badges behaald';
+}
+
+// ---- Trivia ----
+const triviaScoreKey='mijn-efteling-trivia-v1';
+let triviaScore=JSON.parse(localStorage.getItem(triviaScoreKey)||'{}'); // {[day]:{[name]:{picked,correct}}}
+function saveTrivia(){localStorage.setItem(triviaScoreKey,JSON.stringify(triviaScore));}
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function seededShuffle(arr,seed){
+ const a=[...arr];let s=seed;
+ for(let i=a.length-1;i>0;i--){ s=(s*9301+49297)%233280; const j=Math.floor((s/233280)*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+ return a;
+}
+function strSeed(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0;}return Math.abs(h);}
+function triviaQuestion(x,dayIdx){
+ const info=ATTRACTION_INFO[x.name]; if(!info) return null;
+ const others=items.filter(i=>i.name!==x.name && ATTRACTION_INFO[i.name]);
+ const qType=dayIdx%2===0?'year':'type';
+ const seed=strSeed(x.name+'-'+day.value+'-'+qType);
+ if(qType==='year'){
+  const wrongYears=shuffle([...new Set(others.map(i=>ATTRACTION_INFO[i.name].year))].filter(y=>y!==info.year)).slice(0,3);
+  const options=seededShuffle([info.year,...wrongYears],seed);
+  return {question:'In welk jaar opende '+x.name+'?',options,answer:info.year,fact:info.tip||info.history};
+ }else{
+  const wrongTypes=shuffle([...new Set(others.map(i=>ATTRACTION_INFO[i.name].type))].filter(t=>t!==info.type)).slice(0,3);
+  const options=seededShuffle([info.type,...wrongTypes],seed);
+  return {question:'Wat voor type attractie is '+x.name+'?',options,answer:info.type,fact:info.tip||info.history};
+ }
+}
+function renderTrivia(){
+ const q=search.value.toLowerCase().trim();
+ const dayIdx=Math.max(0,VALID_DAYS.indexOf(day.value));
+ const dayKey=day.value;
+ triviaScore[dayKey]=triviaScore[dayKey]||{};
+ const dayAnswers=triviaScore[dayKey];
+ let totalAnswered=0,totalCorrect=0,dayAnswered=0,dayCorrect=0;
+ for(const d of VALID_DAYS){
+  const a=triviaScore[d]||{};
+  for(const k in a){ totalAnswered++; if(a[k].correct) totalCorrect++; if(d===dayKey){dayAnswered++; if(a[k].correct)dayCorrect++;} }
+ }
+ list.innerHTML='';
+ const h=document.createElement('h2');h.textContent='🧠 Trivia — '+day.options[day.selectedIndex].text;list.appendChild(h);
+ const summary=document.createElement('div');summary.className='trivia-summary';
+ summary.innerHTML='Vandaag: <strong>'+dayCorrect+'/'+dayAnswered+'</strong> goed · Totaal (5 dagen): <strong>'+totalCorrect+'/'+totalAnswered+'</strong> goed';
+ list.appendChild(summary);
+
+ const filtered=items.filter(x=>ATTRACTION_INFO[x.name] && x.name.toLowerCase().includes(q));
+ if(!filtered.length){list.innerHTML+='<div class="empty">Geen attractie gevonden.</div>';return;}
+
+ for(const rijk of PARK_RIJK_ORDER){
+  const rijkItems2=filtered.filter(x=>x.category===rijk); if(!rijkItems2.length) continue;
+  const rh=document.createElement('h2');rh.textContent=rijk;list.appendChild(rh);
+  for(const x of rijkItems2){
+   const qd=triviaQuestion(x,dayIdx); if(!qd) continue;
+   const card=document.createElement('div');card.className='trivia-card';
+   const qEl=document.createElement('div');qEl.className='trivia-q';qEl.textContent='🎢 '+x.name;
+   const qText=document.createElement('div');qText.style.marginBottom='9px';qText.textContent=qd.question;
+   card.appendChild(qEl);card.appendChild(qText);
+   const optsWrap=document.createElement('div');optsWrap.className='trivia-opts';
+   const already=dayAnswers[x.name];
+   qd.options.forEach(opt=>{
+    const btn=document.createElement('button');btn.className='trivia-opt';btn.textContent=opt;
+    if(already){
+     btn.disabled=true;
+     if(opt===qd.answer) btn.classList.add('correct');
+     else if(opt===already.picked && opt!==qd.answer) btn.classList.add('wrong');
+    }
+    btn.onclick=()=>{
+     if(dayAnswers[x.name]) return;
+     const correct=opt===qd.answer;
+     dayAnswers[x.name]={picked:opt,correct};
+     saveTrivia();
+     render();
+    };
+    optsWrap.appendChild(btn);
+   });
+   card.appendChild(optsWrap);
+   if(already){
+    const tag=document.createElement('div');tag.className='trivia-done-tag';tag.textContent=already.correct?'✓ Goed beantwoord!':'✗ Helaas, het juiste antwoord staat hierboven groen.';
+    card.appendChild(tag);
+    const fact=document.createElement('div');fact.className='trivia-fact';fact.innerHTML='<strong>💡 Wist je dat?</strong> '+qd.fact;
+    card.appendChild(fact);
+   }
+   list.appendChild(card);
+  }
+ }
+ total.innerHTML='<span class="gold">'+dayCorrect+'</span> / '+dayAnswered+' goed vandaag';
+}
+
+function render(){
+ if(mode==='eten') renderEten();
+ else if(mode==='challenges') renderChallenges();
+ else if(mode==='photos') renderPhotos();
+ else if(mode==='trivia') renderTrivia();
+ else renderCounter();
+ renderWeather();
+ renderHeaderStats();
+ insertAdventureCard();
+}
+
+function renderFooter(){
+ if(mode==='eten'){
+  footer.innerHTML='Restaurantselectie en richtprijzen · Versie 19';
+  return;
+ }
+ if(mode==='challenges'){
+  footer.innerHTML='Challenges op basis van je eigen tellingen · Versie 19';
+  return;
+ }
+ if(mode==='photos'){
+  footer.innerHTML='Jouw foto-overzicht wordt alleen lokaal op dit apparaat opgeslagen';
+  return;
+ }
+ if(mode==='trivia'){
+  footer.innerHTML='Vragen gebaseerd op de attractie-informatie in de app · Versie 19';
+  return;
+ }
+ const status=waitsOk
+  ? 'Live wachttijden ververst elke 2 minuten'
+  : '⚠️ '+(waitsError||'Live wachttijden nu niet beschikbaar');
+ footer.innerHTML = status+' · Wachttijden via <a href="https://queue-times.com/en-US" target="_blank" rel="noopener">Queue-Times.com</a> · Weer via <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · Versie 19';
+}
+
+// ---- Delen van totaaloverzicht ----
+function buildShareText(){
+ const lines=['🏆 Mijn Efteling — Totaaloverzicht (10–14 augustus)',''];
+ const sorted=[...items].sort((a,b)=>overviewCount(b.name)-overviewCount(a.name)||a.name.localeCompare(b.name,'nl'));
+ for(const x of sorted){
+  const c=overviewCount(x.name);
+  if(c>0) lines.push(x.name+': '+c);
+ }
+ lines.push('','Totaal: '+grandTotal()+' bezoeken');
+ return lines.join('\n');
+}
+shareBtn.onclick=async()=>{
+ const text=buildShareText();
+ if(navigator.share){
+  try{ await navigator.share({title:'Mijn Efteling — Totaaloverzicht',text}); return; }catch(e){ /* geannuleerd of mislukt, val terug op kopiëren */ }
+ }
+ try{
+  await navigator.clipboard.writeText(text);
+  alert('Totaaloverzicht gekopieerd naar het klembord!');
+ }catch(e){
+  alert(text);
+ }
+};
+
+// ---- Export ritlog (CSV, met tijdstip & wachttijd) ----
+function csvEscape(v){
+ const s=String(v==null?'':v);
+ return /[",\n;]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+}
+function buildRideLogCsv(){
+ const rows=[['Dag','Tijdstip','Attractie','Rijk','Wachttijd (min)']];
+ for(const d of VALID_DAYS){
+  const arr=Array.isArray(rideLog[d])?[...rideLog[d]]:[];
+  arr.sort((a,b)=>new Date(a.at)-new Date(b.at));
+  for(const e of arr){
+   const dt=new Date(e.at);
+   const item=items.find(i=>i.name===e.name);
+   rows.push([
+    fmtDayShort(d),
+    dt.toLocaleString('nl-NL'),
+    e.name,
+    item?item.category:'',
+    (e.wait===null||e.wait===undefined)?'':e.wait
+   ]);
+  }
+ }
+ return rows.map(r=>r.map(csvEscape).join(';')).join('\n');
+}
+const exportCsvBtn=document.getElementById('exportCsv');
+if(exportCsvBtn){
+ exportCsvBtn.onclick=()=>{
+  const csv='\uFEFF'+buildRideLogCsv();
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='mijn-efteling-ritlog.csv';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+ };
+}
+
+function setMode(m){
+ mode=m;
+ tabDay.classList.toggle('active',m==='day');
+ tabOverview.classList.toggle('active',m==='overview');
+ tabEten.classList.toggle('active',m==='eten');
+ tabChallenges.classList.toggle('active',m==='challenges');
+ tabPhotos.classList.toggle('active',m==='photos');
+ tabTrivia.classList.toggle('active',m==='trivia');
+ day.style.display=(m==='day'||m==='trivia')?'':'none';
+ reset.style.display=m==='day'?'':'none';
+ tools.style.display=(m==='challenges'||m==='photos')?'none':'grid';
+ sort.style.display=(m==='eten'||m==='challenges'||m==='photos'||m==='trivia')?'none':'';
+ search.style.display=(m==='challenges'||m==='photos')?'none':'';
+ tools.style.gridTemplateColumns=(m==='eten'||m==='trivia')?'1fr':'1.1fr .9fr';
+ shareBtn.style.display=m==='overview'?'':'none';
+ if(exportCsvBtn) exportCsvBtn.style.display=m==='overview'?'':'none';
+ search.placeholder=m==='eten'?'🔎 Zoek restaurant...':(m==='trivia'?'🔎 Zoek attractie...':'🔎 Zoek attractie...');
+ render();
+ renderFooter();
+}
+tabDay.onclick=()=>setMode('day');
+tabOverview.onclick=()=>setMode('overview');
+tabEten.onclick=()=>setMode('eten');
+tabChallenges.onclick=()=>setMode('challenges');
+tabPhotos.onclick=()=>setMode('photos');
+tabTrivia.onclick=()=>setMode('trivia');
+
+day.onchange=()=>{render();renderWeather();};search.oninput=render;sort.onchange=render;
+reset.onclick=()=>{if(confirm('Alle tellingen van '+day.options[day.selectedIndex].text+' wissen?')){data[day.value]={};rideLog[day.value]=[];saveRideLog();save();render()}};
+
+setMode('day');
+fetchWaits();
+fetchWeather();
+
+// ---- Service worker: automatisch bijwerken zodat updates zichtbaar worden ----
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('sw.js').then(reg=>{
+   setInterval(()=>reg.update(),60000);
+  }).catch(()=>{});
+ });
+ let refreshing=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(refreshing) return;refreshing=true;window.location.reload();
+ });
+}
+</script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+"name":"Mijn Efteling",
+"short_name":"Mijn Efteling",
+"start_url":"./index.html",
+"display":"standalone",
+"background_color":"#f7f0de",
+"theme_color":"#123f2d",
+"lang":"nl",
+"description":"Versie 13 - persoonlijk overzicht van Efteling-bezoeken van 10 t/m 14 augustus, met totaaloverzicht en live wachttijden."
+}
